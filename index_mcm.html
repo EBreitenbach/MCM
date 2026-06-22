@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="de-DE">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCM — Portemonnaies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+/* ─── TOKENS ─── */
+:root{
+  --page:#FFFFFF;
+  --surf:#F2F0ED;       /* warm off-white — product card bg, matches MCM site */
+  --ink:#0D0D0D;
+  --ink2:#2A2A2A;
+  --ink3:#5A5A5A;
+  --mute:#9A9A9A;
+  --border:#E2DDD7;
+  --border-strong:#0D0D0D;
+  --gold:#8B7355;       /* cognac/MCM Visetos warm tan */
+  --gold-light:#C4A882;
+  --gold-bg:#F7F3EE;
+
+  /* Status colours — muted to fit luxury palette */
+  --green:#2B5D3F;      --green-bg:#EFF5F1;
+  --amber:#7A5C1E;      --amber-bg:#F8F3E8;
+  --red:#7A1E1E;
+
+  --font:'Barlow',Helvetica Neue,Arial,sans-serif;
+  --disp:'Barlow Condensed',Helvetica Neue,Arial,sans-serif;
+  --serif:'Playfair Display',Georgia,serif;
+  --mono:'Courier New',monospace;
+
+  --r:0px;
+  --sh:none;
+  --sh-lg:0 8px 32px rgba(0,0,0,.10);
+  --nav-h:56px;
+  --subnav-h:44px;
+}
+
+body{
+  font-family:var(--font);
+  background:var(--page);
+  color:var(--ink);
+  font-size:13px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  letter-spacing:.01em;
+}
+button,input,select{font-family:var(--font);}
+.page{display:none;} .page.active{display:block;}
+
+/* ─── TOP UTILITY BAR ─── */
+.util-bar{
+  background:var(--ink);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 24px;
+  height:36px;
+  font-size:10px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.util-bar-promo{
+  display:flex;align-items:center;gap:10px;
+  flex:1;
+}
+.util-promo-text{font-size:10px;letter-spacing:.08em;}
+.util-promo-link{
+  color:var(--gold-light);cursor:pointer;
+  letter-spacing:.06em;border-bottom:1px solid var(--gold-light);
+  font-size:10px;
+  transition:opacity .15s;
+}
+.util-promo-link:hover{opacity:.75;}
+.util-bar-right{
+  display:flex;align-items:center;gap:20px;
+  font-size:10px;letter-spacing:.08em;
+}
+.util-bar-right span{cursor:pointer;opacity:.8;transition:opacity .15s;}
+.util-bar-right span:hover{opacity:1;}
+
+/* ─── MAIN NAV ─── */
+.nav{
+  background:var(--page);
+  border-bottom:1px solid var(--border);
+  height:var(--nav-h);
+  display:flex;
+  align-items:center;
+  padding:0 24px;
+  position:sticky;
+  top:0;
+  z-index:300;
+}
+.nav-links{
+  display:flex;align-items:center;gap:28px;
+  flex:1;
+}
+.nav-link{
+  font-size:12px;font-weight:700;
+  letter-spacing:.04em;text-transform:uppercase;
+  color:var(--ink);cursor:pointer;
+  white-space:nowrap;
+  padding:4px 0;
+  border-bottom:1.5px solid transparent;
+  transition:border-color .15s;
+  font-family:var(--disp);
+}
+.nav-link:hover{border-bottom-color:var(--ink);}
+.nav-link.sale{color:#B22222;}
+.nav-logo{
+  font-family:var(--disp);
+  font-size:36px;font-weight:700;
+  letter-spacing:.04em;
+  color:var(--ink);cursor:pointer;
+  text-transform:uppercase;
+  position:absolute;left:50%;transform:translateX(-50%);
+}
+.nav-right{
+  display:flex;align-items:center;gap:18px;flex:1;justify-content:flex-end;
+}
+.nav-icon{
+  background:none;border:none;cursor:pointer;
+  color:var(--ink);padding:3px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;transition:opacity .15s;
+}
+.nav-icon:hover{opacity:.65;}
+.cart-badge{
+  position:absolute;top:-5px;right:-6px;
+  background:var(--ink);color:#fff;
+  width:16px;height:16px;
+  font-size:8px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ─── SUB-NAV ─── */
+.subnav{
+  background:var(--page);
+  border-bottom:1px solid var(--border);
+  padding:0 24px;
+  height:var(--subnav-h);
+  display:flex;align-items:center;
+  gap:4px;
+}
+.subnav-label{
+  font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink);white-space:nowrap;margin-right:20px;
+  font-family:var(--disp);
+}
+.subnav-link{
+  font-size:11px;letter-spacing:.06em;
+  color:var(--ink3);cursor:pointer;
+  padding:4px 12px;white-space:nowrap;
+  border-bottom:1.5px solid transparent;
+  transition:color .15s,border-color .15s;
+}
+.subnav-link:hover{color:var(--ink);}
+.subnav-link.active{
+  color:var(--ink);font-weight:600;
+  border-bottom-color:var(--ink);
+}
+.subnav-link.active::before{content:'→ ';font-size:10px;}
+
+/* ─── LOCATION PILL ─── */
+.loc-pill{
+  display:flex;align-items:center;gap:5px;
+  font-size:10px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink3);cursor:pointer;border:none;background:none;
+  padding:3px 0;border-bottom:1px solid transparent;
+  transition:all .15s;
+}
+.loc-pill:hover{color:var(--ink);border-bottom-color:var(--ink);}
+
+/* ─── MODAL ─── */
+.modal-ov{
+  position:fixed;inset:0;background:rgba(0,0,0,.5);
+  z-index:1000;display:none;align-items:center;justify-content:center;
+}
+.modal-ov.open{display:flex;}
+.modal{
+  background:var(--page);
+  padding:40px;width:500px;max-width:92vw;
+  box-shadow:var(--sh-lg);position:relative;
+}
+.modal-title{
+  font-family:var(--disp);font-size:20px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;
+  margin-bottom:5px;
+}
+.modal-sub{font-size:11px;color:var(--ink3);letter-spacing:.04em;margin-bottom:24px;}
+.modal-close{
+  position:absolute;top:16px;right:18px;cursor:pointer;
+  color:var(--mute);font-size:22px;line-height:1;
+  border:none;background:none;
+}
+.modal-close:hover{color:var(--ink);}
+.city-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;}
+.city-chip{
+  padding:6px 16px;border:1px solid var(--border);
+  font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  cursor:pointer;background:var(--page);transition:all .15s;
+}
+.city-chip:hover,.city-chip.active{
+  background:var(--ink);color:#fff;border-color:var(--ink);
+}
+.modal-confirm-btn{
+  width:100%;height:48px;
+  background:var(--ink);color:#fff;border:none;
+  font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  cursor:pointer;transition:opacity .15s;font-family:var(--font);
+}
+.modal-confirm-btn:hover{opacity:.8;}
+
+/* ─── PROGRESS ─── */
+.progress{
+  background:var(--page);border-bottom:1px solid var(--border);
+  padding:12px 24px;display:flex;align-items:center;
+}
+.prog-step{
+  display:flex;align-items:center;gap:8px;
+  font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);
+}
+.prog-step.done{color:var(--green);}
+.prog-step.active{color:var(--ink);}
+.prog-num{
+  width:20px;height:20px;
+  border:1px solid currentColor;
+  display:flex;align-items:center;justify-content:center;
+  font-size:8px;font-weight:700;
+}
+.prog-step.done .prog-num{background:var(--green);border-color:var(--green);color:#fff;}
+.prog-sep{flex:1;height:1px;background:var(--border);margin:0 14px;}
+
+/* ════════════════════════════════════
+   PLP
+════════════════════════════════════ */
+/* Sort & filter bar */
+.plp-sortbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 24px;border-bottom:1px solid var(--border);
+}
+.plp-sort-left{display:flex;align-items:center;gap:8px;}
+.plp-sort-label{
+  font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);font-family:var(--disp);
+}
+.plp-sort-sel{
+  border:none;border-bottom:1px solid var(--border);background:transparent;
+  font-size:10px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--gold);cursor:pointer;outline:none;
+  padding:2px 16px 2px 4px;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5' fill='none'%3E%3Cpath d='M1 1l3.5 3 3.5-3' stroke='%238B7355' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 2px center;
+  font-family:var(--font);
+}
+.plp-sort-right{display:flex;align-items:center;gap:16px;}
+.plp-filter-btn{
+  background:none;border:none;cursor:pointer;
+  font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink);display:flex;align-items:center;gap:8px;
+  font-family:var(--font);transition:opacity .15s;
+}
+.plp-filter-btn:hover{opacity:.65;}
+.view-btns{display:flex;gap:4px;}
+.view-btn{
+  background:none;border:none;cursor:pointer;
+  color:var(--mute);padding:2px;display:flex;transition:color .15s;
+}
+.view-btn.active{color:var(--ink);}
+
+/* Location bar */
+.plp-loc-bar{
+  padding:8px 24px;
+  display:flex;align-items:center;gap:10px;
+  background:var(--surf);
+  border-bottom:1px solid var(--border);
+  font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);
+}
+.plp-loc-bar .sb-input-wrap{position:relative;flex:1;max-width:280px;}
+.plp-loc-bar .sb-input{
+  width:100%;height:30px;
+  padding:0 8px 0 24px;
+  border:none;border-bottom:1px solid var(--border);
+  background:transparent;
+  font-size:10px;color:var(--ink);letter-spacing:.04em;
+  outline:none;font-family:var(--font);transition:border-color .15s;
+}
+.plp-loc-bar .sb-input:focus{border-bottom-color:var(--ink);}
+.plp-loc-bar .sb-input::placeholder{color:var(--mute);}
+.plp-loc-bar .sb-input-ico{
+  position:absolute;left:0;top:50%;transform:translateY(-50%);
+  pointer-events:none;color:var(--mute);
+}
+.plp-loc-bar .sb-ac{
+  position:absolute;top:calc(100% + 2px);left:0;right:0;
+  background:var(--page);border:1px solid var(--border);
+  z-index:100;display:none;box-shadow:var(--sh-lg);
+  max-height:220px;overflow-y:auto;
+}
+.plp-loc-bar .sb-ac.open{display:block;}
+.plp-loc-bar .sb-ac-item{
+  padding:9px 12px;font-size:10px;cursor:pointer;
+  display:flex;align-items:center;gap:10px;
+  border-bottom:1px solid var(--border);letter-spacing:.04em;text-transform:uppercase;
+}
+.plp-loc-bar .sb-ac-item:last-child{border-bottom:none;}
+.plp-loc-bar .sb-ac-item:hover,.plp-loc-bar .sb-ac-item.on{background:var(--surf);}
+.plp-loc-bar .sb-ac-zip{font-family:var(--mono);font-size:9px;color:var(--mute);min-width:48px;}
+.plp-loc-bar .sb-ac-city{color:var(--ink2);flex:1;}
+.plp-loc-bar .sb-ac-state{font-size:9px;color:var(--mute);}
+.sb-current-pill{display:flex;align-items:center;gap:8px;}
+.sb-loc-name{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);font-weight:600;}
+.sb-loc-change{
+  font-size:9px;color:var(--mute);cursor:pointer;
+  letter-spacing:.06em;text-transform:uppercase;
+  border-bottom:1px solid var(--mute);transition:color .15s,border-color .15s;
+}
+.sb-loc-change:hover{color:var(--ink);border-bottom-color:var(--ink);}
+
+/* 4-col grid */
+.plp-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+}
+.pcard{
+  background:var(--surf);
+  cursor:pointer;position:relative;
+  border-right:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.pcard:nth-child(4n){border-right:none;}
+.pc-img-wrap{
+  background:var(--surf);
+  overflow:hidden;
+  aspect-ratio:1/1;
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.pc-img-inner{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .4s ease;
+}
+.pcard:hover .pc-img-inner{transform:scale(1.04);}
+.pc-img-inner img{
+  width:75%;height:75%;object-fit:contain;display:block;
+}
+/* placeholder product illustration when no image */
+.pc-img-placeholder{
+  width:68%;height:68%;
+  background:var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--disp);font-size:11px;font-weight:700;
+  letter-spacing:.12em;color:var(--mute);text-transform:uppercase;
+}
+.pc-new-badge{
+  position:absolute;top:14px;left:14px;
+  font-size:9px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink3);
+  font-family:var(--disp);
+}
+.pc-wish{
+  position:absolute;top:12px;right:12px;
+  background:none;border:none;cursor:pointer;
+  color:var(--ink3);z-index:2;transition:color .15s;
+}
+.pc-wish:hover{color:var(--ink);}
+.pc-meta{
+  background:var(--page);
+  padding:14px 16px 18px;
+}
+.pc-name{
+  font-size:12px;font-weight:400;color:var(--ink);
+  line-height:1.45;margin-bottom:6px;letter-spacing:.01em;
+}
+.pc-price{font-size:13px;font-weight:400;color:var(--ink);margin-bottom:8px;}
+/* diamond colour swatch — MCM signature */
+.pc-swatch-row{display:flex;gap:6px;align-items:center;}
+.pc-swatch{
+  width:12px;height:12px;
+  transform:rotate(45deg);
+  border:1px solid rgba(0,0,0,.2);
+  cursor:pointer;
+  transition:outline .15s;
+}
+.pc-swatch.active{outline:1.5px solid var(--ink);outline-offset:2px;}
+.pc-add-bag{
+  position:absolute;bottom:68px;right:14px;
+  background:none;border:none;cursor:pointer;
+  color:var(--mute);padding:4px;
+  opacity:0;transition:opacity .2s,color .15s;
+}
+.pcard:hover .pc-add-bag{opacity:1;}
+.pc-add-bag:hover{color:var(--ink);}
+
+/* dp-block on grid */
+.dp-block{
+  padding:8px 0 0;display:flex;flex-direction:column;gap:3px;
+  border-top:1px solid var(--border);margin-top:8px;
+}
+.dp-row{display:flex;align-items:flex-start;gap:6px;font-size:10px;line-height:1.4;padding:2px 0;}
+.dp-main{font-weight:500;font-size:10px;letter-spacing:.02em;}
+.dp-main.green{color:var(--green);}
+.dp-main.amber{color:var(--amber);}
+.dp-main.gray{color:var(--mute);}
+.dp-sub{font-size:9px;color:var(--mute);margin-top:1px;}
+.dp-sub .cd{font-family:var(--mono);font-size:9px;font-weight:500;color:var(--amber);}
+
+/* ════════════════════════════════════
+   PDP
+════════════════════════════════════ */
+.pdp-bc{
+  padding:12px 24px;font-size:10px;color:var(--mute);
+  display:flex;gap:8px;align-items:center;
+  border-bottom:1px solid var(--border);
+  letter-spacing:.05em;text-transform:uppercase;
+}
+.pdp-bc span{cursor:pointer;}
+.pdp-bc span:hover{color:var(--ink);}
+.pdp-layout{
+  display:flex;gap:72px;
+  padding:48px 24px;max-width:1200px;
+  margin:0 auto;align-items:flex-start;
+}
+.pdp-gal{width:480px;flex-shrink:0;}
+.pdp-main-img{
+  background:var(--surf);
+  aspect-ratio:1/1;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.pdp-main-img img{
+  width:70%;height:70%;object-fit:contain;
+}
+.pdp-info{flex:1;position:sticky;top:calc(var(--nav-h) + var(--subnav-h) + 20px);}
+.pdp-eyebrow{
+  font-size:9px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:10px;
+}
+.pdp-name{
+  font-size:22px;font-weight:600;
+  letter-spacing:.04em;
+  color:var(--ink);line-height:1.2;
+  margin-bottom:8px;
+  font-family:var(--disp);text-transform:uppercase;
+}
+.pdp-sub{font-size:12px;color:var(--ink3);margin-bottom:14px;letter-spacing:.03em;}
+.pdp-rating{
+  display:flex;align-items:center;gap:8px;
+  margin-bottom:20px;padding-bottom:20px;
+  border-bottom:1px solid var(--border);
+}
+.stars{color:var(--gold);font-size:12px;letter-spacing:.5px;}
+.pdp-price-row{display:flex;align-items:baseline;gap:14px;margin-bottom:5px;}
+.pdp-price{
+  font-family:var(--disp);font-size:28px;font-weight:600;
+  color:var(--ink);letter-spacing:.04em;
+}
+.pdp-price-old{font-size:14px;color:var(--mute);text-decoration:line-through;}
+.pdp-save{
+  font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--green);background:var(--green-bg);padding:3px 8px;
+}
+.pdp-inst{font-size:10px;color:var(--mute);margin-bottom:24px;letter-spacing:.03em;}
+.pdp-opt-label{
+  font-size:9px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:10px;
+}
+/* diamond swatches on PDP */
+.pdp-swatches{display:flex;gap:12px;margin-bottom:22px;}
+.pdp-swatch{
+  width:20px;height:20px;transform:rotate(45deg);
+  border:1px solid rgba(0,0,0,.2);cursor:pointer;
+  outline:1.5px solid transparent;outline-offset:3px;transition:outline-color .15s;
+}
+.pdp-swatch.active{outline-color:var(--ink);}
+.size-btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;}
+.sbtn{
+  min-width:56px;height:36px;padding:0 12px;
+  border:1px solid var(--border);background:var(--page);
+  font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  cursor:pointer;transition:all .15s;font-family:var(--font);
+}
+.sbtn:hover{border-color:var(--ink);}
+.sbtn.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+.pdp-ctas{display:flex;gap:10px;margin-bottom:24px;}
+.btn-buy{
+  flex:1;height:48px;background:var(--ink);color:#fff;
+  border:none;font-size:10px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;
+  cursor:pointer;transition:opacity .15s;font-family:var(--font);
+}
+.btn-buy:hover{opacity:.8;}
+.btn-save{
+  width:48px;height:48px;
+  background:var(--page);color:var(--ink);
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:border-color .15s;
+}
+.btn-save:hover{border-color:var(--ink);}
+
+/* delivery block PDP */
+.pdp-del{border:1px solid var(--border);overflow:hidden;}
+.pdp-del-hd{
+  padding:12px 16px;background:var(--surf);
+  border-bottom:1px solid var(--border);
+  font-size:9px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mute);
+  display:flex;align-items:center;gap:10px;
+}
+.pdp-del-hd::after{content:'';flex:1;height:1px;background:var(--border);}
+.pdp-pc-wrap{position:relative;padding:12px 16px;border-bottom:1px solid var(--border);}
+.pdp-pc-field{
+  display:flex;align-items:center;gap:8px;
+  border-bottom:1px solid var(--border);
+  background:var(--page);transition:border-color .15s;padding-bottom:6px;
+}
+.pdp-pc-field:focus-within{border-bottom-color:var(--ink);}
+.pdp-pc-input{
+  border:none;background:transparent;
+  font-size:11px;color:var(--ink);flex:1;outline:none;
+  font-family:var(--font);letter-spacing:.04em;
+}
+.pdp-pc-input::placeholder{color:var(--mute);}
+.pdp-pc-clear{
+  font-size:16px;cursor:pointer;color:var(--mute);
+  display:none;line-height:1;border:none;background:none;
+}
+.pdp-pc-clear:hover{color:var(--ink);}
+.pdp-ac{
+  position:absolute;top:calc(100% - 12px);left:16px;right:16px;
+  background:var(--page);border:1px solid var(--border);
+  z-index:60;display:none;box-shadow:var(--sh-lg);overflow:hidden;
+}
+.pdp-ac.open{display:block;}
+.pdp-ac-item{
+  padding:9px 12px;font-size:11px;cursor:pointer;
+  display:flex;align-items:center;gap:10px;
+  border-bottom:1px solid var(--border);
+}
+.pdp-ac-item:last-child{border-bottom:none;}
+.pdp-ac-item:hover,.pdp-ac-item.on{background:var(--surf);}
+.pdp-ac-zip{font-family:var(--mono);font-size:9px;color:var(--mute);min-width:52px;}
+.pdp-ac-city{color:var(--ink2);}
+.pdp-ac-region{font-size:9px;color:var(--mute);margin-left:auto;}
+.pdp-del-opts{display:flex;flex-direction:column;}
+.pdp-del-opt{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:12px 16px;border-bottom:1px solid var(--border);
+  transition:background .15s;
+}
+.pdp-del-opt:last-child{border-bottom:none;}
+.pdp-del-opt:not(.disabled):not(.cc-static):hover{background:var(--surf);cursor:pointer;}
+.pdp-del-opt.selected{background:var(--gold-bg);border-left:2px solid var(--gold);}
+.pdp-del-opt.disabled{opacity:.38;cursor:default;}
+.del-ico{width:26px;height:26px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.del-body{flex:1;min-width:0;}
+.del-r1{display:flex;align-items:center;gap:6px;margin-bottom:3px;flex-wrap:wrap;}
+.del-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink);}
+.del-badge{font-size:8px;font-weight:700;padding:2px 6px;text-transform:uppercase;letter-spacing:.07em;white-space:nowrap;}
+.db-express{background:#E8F5EE;color:#2B5D3F;}
+.db-fast{background:#EEF0F5;color:#1a3a6a;}
+.db-std{background:var(--surf);color:#666;}
+.db-cc{background:var(--gold-bg);color:var(--gold);}
+.eco{display:inline-flex;align-items:center;gap:3px;font-size:8px;font-weight:700;padding:2px 6px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;}
+.eco-0{background:#EFF5F1;color:#2B5D3F;border:1px solid #C4D9CB;}
+.eco-lo{background:#EFF5F1;color:#2B5D3F;border:1px solid #C4D9CB;}
+.eco-mi{background:var(--amber-bg);color:var(--amber);border:1px solid #DDD0B0;}
+.eco-hi{background:#F5EEEE;color:var(--red);border:1px solid #DEC8C8;}
+.del-r2{font-size:10.5px;color:var(--mute);line-height:1.5;letter-spacing:.02em;}
+.del-r3{font-size:9.5px;color:var(--mute);margin-top:2px;}
+.del-lock{display:flex;align-items:center;gap:4px;font-size:9.5px;color:#ccc;}
+.del-change{color:var(--gold);cursor:pointer;font-size:9.5px;border-bottom:1px solid var(--gold);margin-left:5px;pointer-events:all;transition:opacity .15s;}
+.del-change:hover{opacity:.7;}
+.del-price{font-size:12px;font-weight:600;white-space:nowrap;flex-shrink:0;color:var(--ink);}
+.store-list{display:none;flex-direction:column;gap:4px;margin-top:8px;padding:8px;background:var(--page);border:1px solid var(--border);max-height:260px;overflow-y:auto;pointer-events:all;}
+.store-list.open{display:flex;}
+.store-hint{font-size:8.5px;color:var(--mute);margin-bottom:3px;text-transform:uppercase;letter-spacing:.1em;}
+.store-row{display:flex;align-items:center;gap:8px;padding:8px;cursor:pointer;border:1px solid var(--border);background:var(--page);transition:border-color .15s;}
+.store-row:hover{border-color:var(--mute);}
+.store-row.chosen{border-color:var(--gold);background:var(--gold-bg);}
+.store-nm{font-size:10.5px;font-weight:600;flex:1;color:var(--ink);}
+.store-addr{font-size:9.5px;color:var(--mute);}
+.store-dist{font-size:9.5px;color:var(--mute);white-space:nowrap;margin-right:4px;}
+.store-delay{font-size:10px;font-weight:700;white-space:nowrap;}
+.delay-fast{color:var(--green);}
+.delay-mid{color:#1a3a6a;}
+.delay-slow{color:var(--amber);}
+.pdp-acc{margin-top:24px;border-top:1px solid var(--border);}
+.acc-row{border-bottom:1px solid var(--border);}
+.acc-trig{display:flex;justify-content:space-between;align-items:center;padding:14px 0;cursor:pointer;width:100%;background:none;border:none;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-family:var(--font);}
+.acc-trig:hover{color:var(--gold);}
+.acc-trig svg{transition:transform .2s;}
+.acc-trig.open svg{transform:rotate(180deg);}
+.acc-body{display:none;padding:0 0 16px;font-size:12px;color:var(--ink3);line-height:1.7;}
+.acc-body.open{display:block;}
+
+/* ════════════════════════════════════
+   CHECKOUT
+════════════════════════════════════ */
+.co-page-title{
+  padding:32px 24px 24px;
+  font-family:var(--disp);font-size:24px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;
+  border-bottom:1px solid var(--border);
+}
+.co-layout{
+  display:grid;grid-template-columns:1fr 400px;
+  gap:0;align-items:start;
+}
+.co-table-area{padding:28px 32px 32px;}
+.co-cart-table{width:100%;border-collapse:collapse;margin-bottom:36px;}
+.co-cart-table th{
+  font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--mute);padding:0 0 12px;border-bottom:1px solid var(--border);text-align:left;
+}
+.co-cart-table th.right{text-align:right;}
+.co-cart-table td{padding:24px 0;border-bottom:1px solid var(--border);vertical-align:top;font-size:13px;}
+.co-cart-table td.right{text-align:right;vertical-align:middle;}
+.co-item-img{width:88px;height:88px;background:var(--surf);display:flex;align-items:center;justify-content:center;margin-right:16px;flex-shrink:0;}
+.co-item-img img{width:85%;height:85%;object-fit:contain;}
+.co-item-wrap{display:flex;align-items:flex-start;}
+.co-item-name{font-weight:400;color:var(--ink);margin-bottom:4px;font-size:13px;}
+.co-item-ref{font-size:10px;color:var(--mute);letter-spacing:.04em;margin-bottom:2px;}
+.co-item-color{font-size:11px;color:var(--ink3);margin-bottom:10px;}
+.co-item-actions{display:flex;gap:14px;}
+.co-item-action{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);cursor:pointer;border-bottom:1px solid var(--mute);transition:color .15s,border-color .15s;}
+.co-item-action:hover{color:var(--ink);border-bottom-color:var(--ink);}
+.qty-sel{border:none;border-bottom:1px solid var(--border);background:transparent;font-size:11px;color:var(--ink);cursor:pointer;outline:none;padding:2px 16px 2px 0;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5' fill='none'%3E%3Cpath d='M1 1l3.5 3 3.5-3' stroke='%230D0D0D' stroke-width='1.2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 2px center;font-family:var(--font);}
+.voucher-row{display:flex;align-items:flex-end;gap:14px;padding:22px 0;border-bottom:1px solid var(--border);margin-bottom:32px;}
+.voucher-label{font-size:13px;color:var(--ink);margin-bottom:8px;}
+.voucher-input-wrap{flex:1;max-width:300px;}
+.voucher-input{width:100%;border:none;border-bottom:1px solid var(--border);background:transparent;font-size:13px;color:var(--ink);padding:6px 0;outline:none;font-family:var(--font);letter-spacing:.02em;transition:border-color .15s;}
+.voucher-input:focus{border-bottom-color:var(--ink);}
+.voucher-input::placeholder{color:var(--mute);}
+.co-sec{margin-bottom:28px;}
+.co-sec-hd{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:16px;}
+.co-sec-title{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);display:flex;align-items:center;gap:8px;}
+.co-num{width:20px;height:20px;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:var(--ink);}
+.co-num.done{background:var(--green);border-color:var(--green);color:#fff;}
+.co-edit{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);cursor:pointer;border-bottom:1px solid var(--gold);transition:opacity .15s;}
+.co-edit:hover{opacity:.7;}
+#co-addr-collapsed{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink);padding:12px 0;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-grid.full{grid-template-columns:1fr;}
+.form-group{display:flex;flex-direction:column;gap:5px;}
+.form-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);}
+.form-input{height:40px;padding:0;border:none;border-bottom:1px solid var(--border);font-size:13px;color:var(--ink);outline:none;transition:border-color .15s;font-family:var(--font);background:transparent;letter-spacing:.02em;}
+.form-input:focus{border-bottom-color:var(--ink);}
+.form-input.filled{border-bottom-color:var(--ink);}
+.split-notice{background:var(--amber-bg);border-left:2px solid var(--amber);padding:12px 14px;margin-bottom:18px;display:flex;align-items:flex-start;gap:10px;}
+.split-notice-title{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:3px;}
+.split-notice-sub{font-size:11px;color:var(--ink3);line-height:1.5;}
+.del-opt-card{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--border);padding:14px 16px;margin-bottom:8px;cursor:pointer;transition:border-color .15s,background .15s;position:relative;}
+.del-opt-card:hover{border-color:var(--gold);}
+.del-opt-card.selected{border-color:var(--ink);background:var(--gold-bg);}
+.del-radio{width:14px;height:14px;border:1px solid var(--border);flex-shrink:0;margin-top:3px;display:flex;align-items:center;justify-content:center;transition:border-color .15s;}
+.del-opt-card.selected .del-radio{border-color:var(--ink);}
+.del-radio-dot{width:6px;height:6px;background:var(--ink);display:none;}
+.del-opt-card.selected .del-radio-dot{display:block;}
+.del-opt-card.disabled-card{opacity:.38;pointer-events:none;background:var(--surf);}
+.del-opt-nm{font-size:12px;font-weight:600;color:var(--ink);margin-bottom:3px;letter-spacing:.02em;}
+.del-opt-nm.strike{text-decoration:line-through;color:#9ca3af;}
+.co-ship-detail{display:flex;flex-direction:column;gap:4px;}
+.co-ship-row{display:flex;align-items:center;gap:8px;padding:5px 8px;background:var(--surf);font-size:11px;}
+.co-ship-badge{font-size:8.5px;font-weight:700;padding:2px 7px;text-transform:uppercase;letter-spacing:.07em;white-space:nowrap;flex-shrink:0;}
+.ship1{background:#EEF0F5;color:#1a3a6a;}
+.ship2{background:#EFF5F1;color:#2B5D3F;}
+.ship-item{flex:1;font-weight:500;color:var(--ink2);letter-spacing:.02em;}
+.ship-date{font-size:10px;color:var(--mute);}
+.ship-date.green{color:var(--green);font-weight:600;}
+.ship-date.amber{color:var(--amber);font-weight:600;}
+.ship-price{font-size:10.5px;font-weight:600;color:var(--ink);margin-left:auto;}
+.ship-price.free{color:var(--green);}
+.co-store-picker{margin-top:8px;padding:10px;background:var(--surf);border:1px solid var(--border);}
+.co-store-picker.hidden{display:none;}
+.co-sp-title{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);margin-bottom:8px;}
+.co-sp-opt{display:flex;align-items:center;gap:8px;padding:7px 8px;border:1px solid var(--border);background:var(--page);cursor:pointer;margin-bottom:5px;transition:border-color .15s;}
+.co-sp-opt:last-child{margin-bottom:0;}
+.co-sp-opt:hover{border-color:var(--gold);}
+.co-sp-opt.chosen{border-color:var(--ink);background:var(--gold-bg);}
+.co-sp-radio{width:12px;height:12px;border:1px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.co-sp-opt.chosen .co-sp-radio{border-color:var(--ink);}
+.co-sp-dot{width:5px;height:5px;background:var(--ink);display:none;}
+.co-sp-opt.chosen .co-sp-dot{display:block;}
+.co-sp-info{flex:1;}
+.co-sp-name{font-size:11px;font-weight:500;color:var(--ink);}
+.co-sp-addr{font-size:10px;color:var(--mute);}
+.co-sp-avail{font-size:10px;font-weight:700;white-space:nowrap;}
+.co-sp-avail.fast{color:var(--green);}
+.co-sp-avail.slow{color:var(--amber);}
+
+/* order summary */
+.os{background:var(--surf);border-left:1px solid var(--border);padding:32px 24px;position:sticky;top:var(--nav-h);min-height:100vh;}
+.os-heading{font-family:var(--disp);font-size:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:24px;}
+.os-items{margin-bottom:24px;}
+.os-item{display:flex;align-items:flex-start;gap:12px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--border);}
+.os-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.os-item-img{width:64px;height:64px;background:var(--page);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.os-item-img img{width:85%;height:85%;object-fit:contain;}
+.os-item-info{flex:1;}
+.os-item-nm{font-size:11.5px;font-weight:400;line-height:1.4;color:var(--ink);margin-bottom:3px;}
+.os-item-var{font-size:10px;color:var(--mute);letter-spacing:.02em;}
+.os-item-price{font-size:13px;font-weight:400;white-space:nowrap;}
+.os-totals{border-top:1px solid var(--border);padding-top:16px;margin-bottom:16px;}
+.os-line{display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px;color:var(--ink3);}
+.os-line:last-child{margin-bottom:0;}
+.os-total{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-top:1px solid var(--border-strong);border-bottom:1px solid var(--border-strong);margin-bottom:20px;}
+.os-total-lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
+.os-total-val{font-family:var(--disp);font-size:22px;font-weight:700;letter-spacing:.04em;}
+.btn-co{width:100%;height:52px;background:var(--ink);color:#fff;border:none;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .15s;margin-bottom:14px;font-family:var(--font);}
+.btn-co:hover{opacity:.8;}
+.os-secure{display:flex;align-items:center;justify-content:center;gap:6px;font-size:9.5px;color:var(--mute);letter-spacing:.04em;}
+.os-ship-note{font-size:10.5px;color:var(--green);margin-bottom:8px;}
+
+/* checkout autocomplete */
+.co-ac-item{padding:9px 12px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);}
+.co-ac-item:last-child{border-bottom:none;}
+.co-ac-item:hover{background:var(--surf);}
+.co-ac-city{font-weight:500;color:var(--ink);}
+.co-ac-state{font-size:10px;color:var(--mute);margin-left:auto;}
+
+/* service strip */
+.our-service{padding:28px 0;border-top:1px solid var(--border);}
+.our-service-title{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:14px;}
+.service-row{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--ink3);padding:10px 0;border-bottom:1px solid var(--border);}
+.service-row:last-child{border-bottom:none;}
+
+.back-link{display:inline-flex;align-items:center;gap:6px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);cursor:pointer;padding:16px 24px;transition:color .15s;border:none;background:none;font-family:var(--font);}
+.back-link:hover{color:var(--ink);}
+
+/* ════ PAYMENT ════ */
+.pay-area{max-width:560px;margin:40px auto;padding:0 24px;}
+.pay-methods{display:flex;gap:8px;margin-bottom:22px;}
+.pay-method-btn{flex:1;padding:11px;border:1px solid var(--border);background:var(--page);font-size:9px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .15s;font-family:var(--font);color:var(--mute);}
+.pay-method-btn.active{border-color:var(--ink);color:var(--ink);}
+.pay-method-btn:hover{border-color:var(--gold);color:var(--gold);}
+.ship-summary-box{background:var(--surf);border:1px solid var(--border);padding:16px 18px;margin-bottom:22px;}
+.ship-summary-title{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:10px;}
+.ship-summary-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;color:var(--ink3);}
+.ship-summary-row:last-child{margin-bottom:0;}
+.place-order-btn{width:100%;height:52px;background:var(--ink);color:#fff;border:none;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:opacity .15s;font-family:var(--font);}
+.place-order-btn:hover{opacity:.8;}
+
+/* ════ CONFIRM ════ */
+.confirm-wrap{max-width:680px;margin:60px auto;padding:0 24px;text-align:center;}
+.confirm-icon{width:64px;height:64px;border:1px solid var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;}
+.confirm-title{font-family:var(--disp);font-size:28px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;}
+.confirm-sub{font-size:12px;color:var(--mute);margin-bottom:32px;letter-spacing:.03em;}
+.confirm-shipments{background:var(--page);border:1px solid var(--border);text-align:left;margin-bottom:28px;}
+.confirm-shipments-hd{padding:14px 20px;border-bottom:1px solid var(--border);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);}
+.confirm-parcel{padding:20px;border-bottom:1px solid var(--border);}
+.confirm-parcel:last-child{border-bottom:none;}
+.confirm-parcel-tag{display:inline-block;font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;margin-bottom:8px;}
+.confirm-parcel-name{font-size:13px;font-weight:400;color:var(--ink);margin-bottom:4px;}
+.confirm-parcel-date{font-size:13px;color:var(--green);font-weight:500;margin-bottom:4px;}
+.confirm-parcel-track{font-size:11px;color:var(--mute);letter-spacing:.02em;}
+.continue-btn{padding:14px 40px;background:var(--ink);color:#fff;border:none;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:opacity .15s;font-family:var(--font);}
+.continue-btn:hover{opacity:.8;}
+</style>
+</head>
+<body>
+
+<!-- ─── UTILITY BAR ─── -->
+<div class="util-bar">
+  <div class="util-bar-promo">
+    <span class="util-promo-text">Autumn / Winter 2026 is Here |</span>
+    <span class="util-promo-link">Shop the Collection</span>
+    <span style="color:var(--gold-light);font-size:12px;margin-left:2px;">›</span>
+  </div>
+  <div class="util-bar-right">
+    <span>BESTELLUNGEN VERWALTEN</span>
+    <span>KONTAKT</span>
+    <span>DE(€)/DE</span>
+    <span>STORESUCHE</span>
+  </div>
+</div>
+
+<!-- ─── MODAL ─── -->
+<div class="modal-ov" id="loc-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h2 class="modal-title">Wohin möchten Sie liefern lassen?</h2>
+    <p class="modal-sub">Wählen Sie Ihre Stadt, um Liefertermine und Filialverfügbarkeit zu sehen.</p>
+    <div class="city-chips" id="modal-chips">
+      <span class="city-chip" onclick="setStadt('Berlin-Mitte','BER')">Berlin</span>
+      <span class="city-chip" onclick="setStadt('München-Innenstadt','MUC')">München</span>
+      <span class="city-chip" onclick="setStadt('Hamburg-Mitte','HH')">Hamburg</span>
+      <span class="city-chip" onclick="setStadt('Düsseldorf-Altstadt','DUS')">Düsseldorf</span>
+      <span class="city-chip" onclick="setStadt('Frankfurt am Main','FRA')">Frankfurt</span>
+      <span class="city-chip" onclick="setStadt('Stuttgart-Mitte','STU')">Stuttgart</span>
+      <span class="city-chip" onclick="setStadt('Köln-Altstadt','CGN')">Köln</span>
+      <span class="city-chip" onclick="setStadt('Leipzig-Zentrum','LEJ')">Leipzig</span>
+      <span class="city-chip" onclick="setStadt('Dresden-Zentrum','DRS')">Dresden</span>
+      <span class="city-chip" onclick="setStadt('Nürnberg-Mitte','NUE')">Nürnberg</span>
+    </div>
+    <button class="modal-confirm-btn" onclick="closeModal()">Standort bestätigen</button>
+  </div>
+</div>
+
+<!-- ─── MAIN NAV ─── -->
+<nav class="nav" id="main-nav">
+  <div class="nav-links">
+    <span class="nav-link">NEUHEITEN</span>
+    <span class="nav-link">TASCHEN</span>
+    <span class="nav-link">DAMEN</span>
+    <span class="nav-link">HERREN</span>
+    <span class="nav-link">REISEN</span>
+    <span class="nav-link">LIFESTYLE</span>
+    <span class="nav-link">MCM IKONEN</span>
+    <span class="nav-link">GESCHENKE</span>
+    <span class="nav-link">MCM PRELOVED</span><span class="nav-link">ÜBER UNS</span>
+    <span class="nav-link sale">SALE</span>
+  </div>
+  <div class="nav-logo" onclick="goTo('list')">MCM</div>
+  <div class="nav-right">
+    <button class="nav-icon" aria-label="Search">
+      <svg width="17" height="17" viewBox="0 0 18 18" fill="none"><circle cx="7.5" cy="7.5" r="5.5" stroke="currentColor" stroke-width="1.4"/><path d="M12 12l4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </button>
+    <button class="nav-icon" aria-label="Account">
+      <svg width="16" height="17" viewBox="0 0 16 17" fill="none"><circle cx="8" cy="5.5" r="3.5" stroke="currentColor" stroke-width="1.3"/><path d="M1.5 16c0-3.59 2.91-6.5 6.5-6.5S14.5 12.41 14.5 16" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+    </button>
+    <button class="nav-icon loc-pill" onclick="openModal()" aria-label="Location">
+      <svg width="13" height="15" viewBox="0 0 12 14" fill="none"><path d="M6 0C3.79 0 2 1.79 2 4c0 2.63 4 9 4 9s4-6.37 4-9C10 1.79 8.21 0 6 0zm0 5.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="currentColor"/></svg>
+      <span id="nav-city" style="font-size:10px;letter-spacing:.06em;text-transform:uppercase;display:none;"></span>
+    </button>
+    <button class="nav-icon" aria-label="Wishlist">
+      <svg width="17" height="16" viewBox="0 0 18 16" fill="none"><path d="M9 14.5S1.5 10 1.5 5a4 4 0 0 1 7.5-1.9A4 4 0 0 1 16.5 5C16.5 10 9 14.5 9 14.5z" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>
+    </button>
+    <button class="nav-icon" onclick="goTo('checkout')" aria-label="Shopping bag" style="position:relative;">
+      <svg width="16" height="17" viewBox="0 0 18 18" fill="none"><path d="M3 5h12l-1.5 11H4.5L3 5z" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M6 5V4a3 3 0 0 1 6 0v1" stroke="currentColor" stroke-width="1.3"/></svg>
+      <span class="cart-badge" id="cart-count">2</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════
+     PAGE 1: PLP
+════════════════════════════════════ -->
+<div class="page active" id="page-list">
+
+  <!-- Sub-nav -->
+  <div class="subnav">
+    <div class="subnav-label">PORTEMONNAIES</div>
+    <span class="subnav-link active">Alle Portemonnaies</span>
+    <span class="subnav-link">Grosse Portemonnaies</span>
+    <span class="subnav-link">Kleine Portemonnaies</span>
+    <span class="subnav-link">Karten- und Schlüsseletuis</span>
+    <span class="subnav-link">Portemonnaies Mit Kettenriemen</span>
+  </div>
+
+  <!-- Sort bar -->
+  <div class="plp-sortbar">
+    <div class="plp-sort-left">
+      <span class="plp-sort-label">SORTIEREN NACH</span>
+      <select class="plp-sort-sel">
+        <option>(Bitte auswählen)</option>
+        <option>Preis aufsteigend</option>
+        <option>Preis absteigend</option>
+        <option>Neueste</option>
+      </select>
+    </div>
+    <div class="plp-sort-right">
+      <button class="plp-filter-btn">
+        Filter
+        <svg width="14" height="12" viewBox="0 0 16 14" fill="none"><path d="M1 1h14M3 5h10M6 9h4M7.5 13h1" stroke="currentColor" stroke-width="1.3"/></svg>
+      </button>
+      <div class="view-btns">
+        <button class="view-btn active" aria-label="4-column view">
+          <svg width="18" height="16" viewBox="0 0 18 16" fill="none"><rect x="0" y="0" width="3.5" height="16" fill="currentColor"/><rect x="4.8" y="0" width="3.5" height="16" fill="currentColor"/><rect x="9.6" y="0" width="3.5" height="16" fill="currentColor"/><rect x="14.5" y="0" width="3.5" height="16" fill="currentColor"/></svg>
+        </button>
+        <button class="view-btn" aria-label="2-column view">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="0" y="0" width="6.5" height="16" fill="currentColor"/><rect x="9.5" y="0" width="6.5" height="16" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Location bar -->
+  <div class="plp-loc-bar">
+    <svg width="11" height="13" viewBox="0 0 12 14" fill="none" style="flex-shrink:0;"><path d="M6 0C3.79 0 2 1.79 2 4c0 2.63 4 9 4 9s4-6.37 4-9C10 1.79 8.21 0 6 0zm0 5.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="currentColor"/></svg>
+    <span>Liefern nach</span>
+
+    <div class="sb-current-pill" id="sb-current" style="display:none;">
+      <span class="sb-loc-name" id="sb-city-name"></span>
+      <span class="sb-loc-change" onclick="sbClear()">Ändern</span>
+    </div>
+    <span id="sb-empty">Kein Standort gesetzt</span>
+
+    <div class="sb-input-wrap" id="sb-wrap">
+      <svg class="sb-input-ico" width="10" height="10" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.3"/><path d="M9.5 9.5L12 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      <input class="sb-input" id="sb-input" placeholder="Stadt oder Postleitzahl…" autocomplete="off"/>
+      <div class="sb-ac" id="sb-ac"></div>
+    </div>
+  </div>
+
+  <!-- 4-col product grid -->
+  <div class="plp-grid">
+
+    <!-- P1: Gross Pina Portemonnaie Zum Umhängen Aus Kalbsleder Mit Nieten -->
+    <div class="pcard" onclick="goTo('pdp')">
+      <div class="pc-img-wrap">
+        <div class="pc-img-inner">
+          <img src="MCM.png" onerror="this.parentNode.innerHTML='<div class=\'pc-img-placeholder\'>MCM</div>'" alt="Gross Pina Portemonnaie Zum Umhängen Aus Kalbsleder Mit Nieten"/>
+        </div>
+        <span class="pc-new-badge">NEUE KOLLEKTION</span>
+        <button class="pc-wish" onclick="event.stopPropagation();" aria-label="Add to wishlist">
+          <svg width="15" height="14" viewBox="0 0 18 16" fill="none"><path d="M9 14.5S1.5 10 1.5 5a4 4 0 0 1 7.5-1.9A4 4 0 0 1 16.5 5C16.5 10 9 14.5 9 14.5z" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>
+        </button>
+      </div>
+      <div class="pc-meta">
+        <div class="pc-name">Gross Pina Portemonnaie Zum Umhängen Aus Kalbsleder Mit Nieten</div>
+        <div class="pc-price">€680,00</div>
+        <div class="pc-swatch-row">
+          <div class="pc-swatch active" style="background:#1a1a1a;" title="Black"></div>
+        </div>
+        <div class="dp-block" id="dp-p1"></div>
+      </div>
+      <button class="pc-add-bag" onclick="event.stopPropagation();" aria-label="In die Tasche legen">
+        <svg width="15" height="15" viewBox="0 0 18 18" fill="none"><path d="M3 5h12l-1.5 11H4.5L3 5z" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M6 5V4a3 3 0 0 1 6 0v1" stroke="currentColor" stroke-width="1.3"/></svg>
+      </button>
+    </div>
+
+    <!-- P2: Gross Pina Portemonnaie Zum Umhängen In Visetos Mit Nieten -->
+    <div class="pcard" onclick="goTo('pdp')">
+      <div class="pc-img-wrap">
+        <div class="pc-img-inner">
+          <img src="MCM.png" onerror="this.parentNode.innerHTML='<div class=\'pc-img-placeholder\'>MCM</div>'" alt="Gross Pina Portemonnaie Zum Umhängen In Visetos Mit Nieten"/>
+        </div>
+        <span class="pc-new-badge">NEUE KOLLEKTION</span>
+        <button class="pc-wish" onclick="event.stopPropagation();" aria-label="Add to wishlist">
+          <svg width="15" height="14" viewBox="0 0 18 16" fill="none"><path d="M9 14.5S1.5 10 1.5 5a4 4 0 0 1 7.5-1.9A4 4 0 0 1 16.5 5C16.5 10 9 14.5 9 14.5z" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>
+        </button>
+      </div>
+      <div class="pc-meta">
+        <div class="pc-name">Gross Pina Portemonnaie Zum Umhängen In Visetos Mit Nieten</div>
+        <div class="pc-price">€610,00</div>
+        <div class="pc-swatch-row">
+          <div class="pc-swatch active" style="background:#8B7355;" title="Cognac"></div>
+        </div>
+        <div class="dp-block" id="dp-p2"></div>
+      </div>
+      <button class="pc-add-bag" onclick="event.stopPropagation();" aria-label="In die Tasche legen">
+        <svg width="15" height="15" viewBox="0 0 18 18" fill="none"><path d="M3 5h12l-1.5 11H4.5L3 5z" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M6 5V4a3 3 0 0 1 6 0v1" stroke="currentColor" stroke-width="1.3"/></svg>
+      </button>
+    </div>
+
+    <!-- P3: Klein Pina Portemonnaie Aus Kalbsleder Mit Nieten -->
+    <div class="pcard" onclick="goTo('pdp')">
+      <div class="pc-img-wrap">
+        <div class="pc-img-inner">
+          <img src="MCM.png" onerror="this.parentNode.innerHTML='<div class=\'pc-img-placeholder\'>MCM</div>'" alt="Klein Pina Portemonnaie Aus Kalbsleder Mit Nieten"/>
+        </div>
+        <span class="pc-new-badge">NEUE KOLLEKTION</span>
+        <button class="pc-wish" onclick="event.stopPropagation();" aria-label="Add to wishlist">
+          <svg width="15" height="14" viewBox="0 0 18 16" fill="none"><path d="M9 14.5S1.5 10 1.5 5a4 4 0 0 1 7.5-1.9A4 4 0 0 1 16.5 5C16.5 10 9 14.5 9 14.5z" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>
+        </button>
+      </div>
+      <div class="pc-meta">
+        <div class="pc-name">Klein Pina Portemonnaie Aus Kalbsleder Mit Nieten</div>
+        <div class="pc-price">€480,00</div>
+        <div class="pc-swatch-row">
+          <div class="pc-swatch active" style="background:#1a1a1a;" title="Black"></div>
+        </div>
+        <div class="dp-block" id="dp-p3"></div>
+      </div>
+      <button class="pc-add-bag" onclick="event.stopPropagation();" aria-label="In die Tasche legen">
+        <svg width="15" height="15" viewBox="0 0 18 18" fill="none"><path d="M3 5h12l-1.5 11H4.5L3 5z" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M6 5V4a3 3 0 0 1 6 0v1" stroke="currentColor" stroke-width="1.3"/></svg>
+      </button>
+    </div>
+
+    <!-- P4: Klein Pina Portemonnaie In Visetos Mit Nieten -->
+    <div class="pcard" onclick="goTo('pdp')">
+      <div class="pc-img-wrap">
+        <div class="pc-img-inner">
+          <img src="MCM.png" onerror="this.parentNode.innerHTML='<div class=\'pc-img-placeholder\'>MCM</div>'" alt="Klein Pina Portemonnaie In Visetos Mit Nieten"/>
+        </div>
+        <span class="pc-new-badge">NEUE KOLLEKTION</span>
+        <button class="pc-wish" onclick="event.stopPropagation();" aria-label="Add to wishlist">
+          <svg width="15" height="14" viewBox="0 0 18 16" fill="none"><path d="M9 14.5S1.5 10 1.5 5a4 4 0 0 1 7.5-1.9A4 4 0 0 1 16.5 5C16.5 10 9 14.5 9 14.5z" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>
+        </button>
+      </div>
+      <div class="pc-meta">
+        <div class="pc-name">Klein Pina Portemonnaie In Visetos Mit Nieten</div>
+        <div class="pc-price">€450,00</div>
+        <div class="pc-swatch-row">
+          <div class="pc-swatch active" style="background:#8B7355;" title="Cognac"></div>
+        </div>
+        <div class="dp-block" id="dp-p4"></div>
+      </div>
+      <button class="pc-add-bag" onclick="event.stopPropagation();" aria-label="In die Tasche legen">
+        <svg width="15" height="15" viewBox="0 0 18 18" fill="none"><path d="M3 5h12l-1.5 11H4.5L3 5z" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M6 5V4a3 3 0 0 1 6 0v1" stroke="currentColor" stroke-width="1.3"/></svg>
+      </button>
+    </div>
+
+    <!-- P5: Klein Pina Portemonnaie In Visetos Mit Nieten -->
+    <div class="pcard">
+      <div class="pc-img-wrap">
+        <div class="pc-img-inner">
+          <img src="MCM.png" onerror="this.parentNode.innerHTML='<div class=\'pc-img-placeholder\'>MCM</div>'" alt="Klein Pina Portemonnaie In Visetos Mit Nieten"/>
+        </div>
+        <span class="pc-new-badge">NEUE KOLLEKTION</span>
+        <button class="pc-wish" onclick="event.stopPropagation();" aria-label="Add to wishlist">
+          <svg width="15" height="14" viewBox="0 0 18 16" fill="none"><path d="M9 14.5S1.5 10 1.5 5a4 4 0 0 1 7.5-1.9A4 4 0 0 1 16.5 5C16.5 10 9 14.5 9 14.5z" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>
+        </button>
+      </div>
+      <div class="pc-meta">
+        <div class="pc-name">Klein Pina Portemonnaie In Visetos Mit Nieten</div>
+        <div class="pc-price">€450,00</div>
+        <div class="pc-swatch-row">
+          <div class="pc-swatch active" style="background:#8B7355;" title="Cognac"></div>
+          <div class="pc-swatch" style="background:#1a1a1a;" title="Black"></div>
+        </div>
+        <div class="dp-block" id="dp-p5"></div>
+      </div>
+      <button class="pc-add-bag" onclick="event.stopPropagation();" aria-label="In die Tasche legen">
+        <svg width="15" height="15" viewBox="0 0 18 18" fill="none"><path d="M3 5h12l-1.5 11H4.5L3 5z" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M6 5V4a3 3 0 0 1 6 0v1" stroke="currentColor" stroke-width="1.3"/></svg>
+      </button>
+    </div>
+
+  </div><!-- /plp-grid -->
+</div><!-- /page-list -->
+
+<!-- ════════════════════════════════════
+     PAGE 2: PDP
+════════════════════════════════════ -->
+<div class="page" id="page-pdp">
+  <div class="pdp-bc">
+    <span onclick="goTo('list')">Portemonnaies</span>
+    <span style="color:var(--border);margin:0 4px;">›</span>
+    <span onclick="goTo('list')">Alle Portemonnaies</span>
+    <span style="color:var(--border);margin:0 4px;">›</span>
+    <span style="color:var(--ink);">Gross Pina Portemonnaie Zum Umhängen Aus Kalbsleder Mit Nieten</span>
+  </div>
+
+  <div class="pdp-layout">
+    <div class="pdp-gal">
+      <div class="pdp-main-img">
+        <img src="MCM.png" onerror="this.style.display='none'" alt="Gross Pina Portemonnaie Zum Umhängen Aus Kalbsleder Mit Nieten"/>
+      </div>
+    </div>
+
+    <div class="pdp-info">
+      <div class="pdp-eyebrow">Neue Kollektion &mdash; Pina Serie</div>
+      <h1 class="pdp-name">Gross Pina Portemonnaie<br>Zum Umhängen Aus Kalbsleder<br>Mit Nieten</h1>
+      <div class="pdp-sub">Style No. #MYLGATA03BK001 &middot; Black</div>
+      <div class="pdp-rating">
+        <span class="stars">★★★★★</span>
+        <span style="font-size:12px;font-weight:500;">4.8</span>
+        <span style="font-size:12px;color:var(--mute);">&middot; 94 reviews</span>
+      </div>
+      <div class="pdp-price-row">
+        <div class="pdp-price">€680,00</div>
+      </div>
+      <div class="pdp-inst">inkl. 19% MwSt. &middot; kostenloser Standardversand ab €200</div>
+
+      <div class="pdp-opt-label">Farbe &mdash; <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink);">Black</span></div>
+      <div class="pdp-swatches">
+        <div class="pdp-swatch active" style="background:#1a1a1a;" title="Black"></div>
+        <div class="pdp-swatch" style="background:#8B7355;" title="Cognac"></div>
+        <div class="pdp-swatch" style="background:#C8B89A;border:1px solid rgba(0,0,0,.2);" title="Beige"></div>
+      </div>
+
+      <div class="pdp-opt-label">Größe</div>
+      <div class="size-btns">
+        <button class="sbtn active">Einheitsgröße</button>
+      </div>
+
+      <div class="pdp-ctas">
+        <button class="btn-buy" onclick="goTo('checkout')">In die Tasche legen</button>
+        <div class="btn-save">
+          <svg width="17" height="16" viewBox="0 0 18 16" fill="none"><path d="M9 14.5S1.5 10 1.5 5a4 4 0 0 1 7.5-1.9A4 4 0 0 1 16.5 5C16.5 10 9 14.5 9 14.5z" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>
+        </div>
+      </div>
+
+      <!-- DELIVERY PROMISE — all IDs unchanged -->
+      <div class="pdp-del">
+        <div class="pdp-del-hd">Lieferung &amp; Abholung</div>
+        <div class="pdp-pc-wrap">
+          <div class="pdp-pc-field">
+            <svg width="11" height="13" viewBox="0 0 12 14" fill="none" style="opacity:.35;flex-shrink:0;"><path d="M6 0C3.79 0 2 1.79 2 4c0 2.63 4 9 4 9s4-6.37 4-9C10 1.79 8.21 0 6 0zm0 5.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="#555"/></svg>
+            <input class="pdp-pc-input" id="pdp-zip" placeholder="Stadt oder Postleitzahl eingeben…" autocomplete="off"/>
+            <button class="pdp-pc-clear" id="pdp-zip-clear" onclick="pdpClearLoc()">×</button>
+          </div>
+          <div class="pdp-ac" id="pdp-zip-ac"></div>
+        </div>
+        <div class="pdp-del-opts">
+          <!-- Click & Collect -->
+          <div class="pdp-del-opt cc-static" id="pdp-cc" style="cursor:default;align-items:flex-start;">
+            <div class="del-ico">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 1.5C5.51 1.5 3.5 3.51 3.5 6c0 2.25 3.15 7.2 4.5 8.85C9.35 13.2 12.5 8.25 12.5 6c0-2.49-2.01-4.5-4.5-4.5zm0 6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="#2B5D3F"/></svg>
+            </div>
+            <div class="del-body" style="flex:1;">
+              <div class="del-r1">
+                <span class="del-title">Click &amp; Collect</span>
+                <span class="del-badge db-cc" id="pdp-cc-badge">Free</span>
+                <span class="eco eco-0"><svg width="8" height="8" viewBox="0 0 12 12" fill="none"><path d="M10 2C10 2 8 2 5 5S2 10 2 10c0 0 2-1 4-3 0 1 0 2-1 3 3-1 5-4 5-8z" fill="currentColor"/></svg> 0 emissions</span>
+              </div>
+              <div id="pdp-cc-a">
+                <div class="del-r2">Best available: <strong style="color:var(--green);" id="pdp-cc-best-delay">in 2h</strong> — PLZ eingeben, um MCM-STORESUCHE in der Nähe zu finden.</div>
+              </div>
+              <div id="pdp-cc-b" style="display:none;">
+                <div class="del-r2" id="pdp-cc-nearest" style="margin-bottom:5px;"></div>
+                <button id="pdp-cc-btn" onclick="pdpToggleSTORESUCHE()" style="padding:5px 14px;background:var(--ink);color:#fff;border:none;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;font-family:var(--font);">Choose store &rarr;</button>
+                <div id="pdp-cc-chosen" style="display:none;margin-top:6px;"></div>
+              </div>
+              <div class="store-list" id="pdp-store-list"></div>
+            </div>
+            <div class="del-price">Free</div>
+          </div>
+          <!-- Same-day -->
+          <div class="pdp-del-opt disabled" id="pdp-same" onclick="pdpOptSelect(this)">
+            <div class="del-ico"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zm.75 6.94L5.53 11.66l-.53-.54 2.97-2.97V4h1v4.44z" fill="#2B5D3F"/></svg></div>
+            <div class="del-body">
+              <div class="del-r1"><span class="del-title">Same-day delivery</span><span class="del-badge db-express">Express</span><span class="eco eco-hi">High carbon</span></div>
+              <div class="del-r2">Bestellen vor 1pm, delivered this evening.</div>
+              <div class="del-r3" id="pdp-same-r3"><span class="del-lock"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M9 5H3V4a3 3 0 1 1 6 0v1zm1 0V4a4 4 0 0 0-8 0v1H1v6h10V5H10z" fill="#ccc"/></svg> PLZ eingeben, um Verfügbarkeit zu prüfen</span></div>
+            </div>
+            <div class="del-price">£9.99</div>
+          </div>
+          <!-- Express next-day -->
+          <div class="pdp-del-opt" id="pdp-2day" onclick="pdpOptSelect(this)">
+            <div class="del-ico"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M1 3h14v2H1V3zm1 3h12l-1 7H3L2 6z" fill="#1a3a6a"/></svg></div>
+            <div class="del-body">
+              <div class="del-r1"><span class="del-title">Express next-day</span><span class="del-badge db-fast">Next day</span><span class="eco eco-mi">Medium carbon</span></div>
+              <div class="del-r2">DHL Express, Zustellung bis zum nächsten Werktag.</div>
+              <div class="del-r3" id="pdp-2day-date">Delivered by Thursday, 5. Jun.e</div>
+            </div>
+            <div class="del-price">€6,99</div>
+          </div>
+          <!-- Standard -->
+          <div class="pdp-del-opt" id="pdp-std" onclick="pdpOptSelect(this)">
+            <div class="del-ico"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M13 5H3L2 13h12L13 5zM5 3h6V2H5v1z" fill="#666"/></svg></div>
+            <div class="del-body">
+              <div class="del-r1"><span class="del-title">Standard delivery</span><span class="del-badge db-std">3–5 Werktage</span><span class="eco eco-lo">Low carbon</span></div>
+              <div class="del-r2">Kostenlos ab €200 Bestellwert. Lieferung an Ihre Haustür.</div>
+              <div class="del-r3" id="pdp-std-date">Delivered by Monday, 9 June</div>
+            </div>
+            <div class="del-price">Free</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pdp-acc">
+        <div class="acc-row">
+          <button class="acc-trig open" onclick="toggleAcc(this)">Details &amp; Materialien<svg width="10" height="6" viewBox="0 0 12 8" fill="none"><path d="M11 1L6 6 1 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+          <div class="acc-body open">Studded calfskin leather &middot; Gold-tone MCM logo hardware &middot; Detachable crossbody strap &middot; Interior zip pocket &middot; 4 card slots &middot; 1 bill compartment &middot; Dimensions: 19 × 11 × 3 cm &middot; Made in Spain</div>
+        </div>
+        <div class="acc-row">
+          <button class="acc-trig" onclick="toggleAcc(this)">Rücksendung &amp; Umtausch<svg width="10" height="6" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+          <div class="acc-body">Kostenlose Retoure innerhalb von 30 Tagen of receipt. Items must be unused and in original packaging. Return label included in your parcel.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-pdp -->
+
+<!-- ════════════════════════════════════
+     PAGE 3: CHECKOUT
+════════════════════════════════════ -->
+<div class="page" id="page-checkout">
+  <div class="progress">
+    <div class="prog-step done"><div class="prog-num">✓</div> Warenkorb</div>
+    <div class="prog-sep"></div>
+    <div class="prog-step active"><div class="prog-num">2</div> Lieferung</div>
+    <div class="prog-sep"></div>
+    <div class="prog-step"><div class="prog-num">3</div> Zahlung</div>
+    <div class="prog-sep"></div>
+    <div class="prog-step"><div class="prog-num">4</div> Bestätigung</div>
+  </div>
+
+  <div class="co-layout">
+    <div class="co-table-area">
+      <h2 class="co-page-title" style="padding-left:0;border:none;margin-bottom:24px;">Ihre Tasche (2 Artikel)</h2>
+
+      <table class="co-cart-table">
+        <thead>
+          <tr>
+            <th style="width:110px;">Artikel</th>
+            <th>Beschreibung</th>
+            
+            
+            
+            <th class="right">Preis</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="co-item-img"><img src="MCM.png" onerror="this.style.display='none'" alt=""/></div></td>
+            <td>
+              <div class="co-item-wrap" style="flex-direction:column;">
+                <div class="co-item-name">Gross Pina Portemonnaie Zum Umhängen Aus Kalbsleder Mit Nieten</div>
+                <div class="co-item-ref">#MYLGATA03BK001</div>
+                <div class="co-item-color">SCHWARZ · Gross</div>
+                <div class="co-item-actions">
+                  <span class="co-item-action">Entfernen</span>
+                  <span class="co-item-action">In die Wunschliste verschieben</span>
+                </div>
+              </div>
+            </td>
+            
+            <td style="vertical-align:middle;"><div style="display:flex;align-items:center;border:1px solid var(--border);width:fit-content;"><button style="width:32px;height:32px;border:none;background:none;font-size:18px;cursor:pointer;color:var(--ink);">−</button><span style="padding:0 12px;font-size:13px;">1</span><button style="width:32px;height:32px;border:none;background:none;font-size:18px;cursor:pointer;color:var(--ink);">+</button></div></td>
+            <td class="right">€680,00</td>
+            <td class="right" style="font-weight:500;">€680,00</td>
+          </tr>
+          <tr>
+            <td><div class="co-item-img"><img src="MCM.png" onerror="this.style.display='none'" alt=""/></div></td>
+            <td>
+              <div class="co-item-wrap" style="flex-direction:column;">
+                <div class="co-item-name">Klein Pina Portemonnaie In Visetos Mit Nieten</div>
+                <div class="co-item-ref">MYS9APA43CO001</div>
+                <div class="co-item-color">COGNAC · Klein</div>
+                <div class="co-item-actions">
+                  <span class="co-item-action">Entfernen</span>
+                  <span class="co-item-action">In die Wunschliste verschieben</span>
+                </div>
+              </div>
+            </td>
+            
+            <td style="vertical-align:middle;"><div style="display:flex;align-items:center;border:1px solid var(--border);width:fit-content;"><button style="width:32px;height:32px;border:none;background:none;font-size:18px;cursor:pointer;color:var(--ink);">−</button><span style="padding:0 12px;font-size:13px;">1</span><button style="width:32px;height:32px;border:none;background:none;font-size:18px;cursor:pointer;color:var(--ink);">+</button></div></td>
+            <td class="right">€450,00</td>
+            <td class="right" style="font-weight:500;">€450,00</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Voucher -->
+      <div class="voucher-row">
+        <div class="voucher-input-wrap">
+          <div class="voucher-label">Haben Sie einen Gutscheincode?</div>
+          <input class="voucher-input" placeholder="Code eingeben"/>
+        </div>
+        <button style="height:40px;padding:0 22px;background:var(--ink);color:#fff;border:none;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;font-family:var(--font);">Einlösen</button>
+      </div>
+
+      <!-- ADDRESS -->
+      <div class="co-sec">
+        <div class="co-sec-hd">
+          <div class="co-sec-title"><div class="co-num done" id="co-addr-num">✓</div>Lieferadresse</div>
+          <span class="co-edit" onclick="coEditAddr()">Bearbeiten</span>
+        </div>
+        <div id="co-addr-collapsed">
+          <svg width="12" height="14" viewBox="0 0 12 14" fill="none"><path d="M6 0C3.79 0 2 1.79 2 4c0 2.63 4 9 4 9s4-6.37 4-9C10 1.79 8.21 0 6 0zm0 5.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="var(--ink3)"/></svg>
+          <div id="co-addr-summary">Anna Schmidt — Kurfürstendamm 25, Berlin, 10719</div>
+        </div>
+        <div id="co-addr-form" style="display:none;">
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label">Vorname</label><input class="form-input filled" id="co-fn" value="Anna"/></div>
+            <div class="form-group"><label class="form-label">Nachname</label><input class="form-input filled" id="co-ln" value="Schmidt"/></div>
+          </div>
+          <div class="form-grid full" style="margin-top:14px;position:relative;">
+            <div class="form-group">
+              <label class="form-label">Straße & Hausnummer</label>
+              <input class="form-input filled" id="co-street" value="Kurfürstendamm 25" autocomplete="off" oninput="coStreetInput(this.value)"/>
+              <div id="co-street-ac" style="position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid var(--border);z-index:60;display:none;box-shadow:var(--sh-lg);overflow:hidden;"></div>
+            </div>
+          </div>
+          <div class="form-grid" style="margin-top:14px;position:relative;">
+            <div class="form-group">
+              <label class="form-label">Stadt</label>
+              <input class="form-input filled" id="co-city" value="Berlin" autocomplete="off" oninput="coStadtInput(this.value)" onchange="coDetectStadt(this.value)"/>
+              <div id="co-city-ac" style="position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid var(--border);z-index:60;display:none;box-shadow:var(--sh-lg);overflow:hidden;"></div>
+            </div>
+            <div class="form-group"><label class="form-label">Postleitzahl</label><input class="form-input filled" id="co-zip" value="10719"/></div>
+          </div>
+          <div style="margin-top:16px;">
+            <button onclick="coSaveAddr()" style="padding:9px 22px;background:var(--ink);color:#fff;border:none;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;font-family:var(--font);">Adresse speichern</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SHIPPING METHOD -->
+      <div class="co-sec">
+        <div class="co-sec-hd"><div class="co-sec-title"><div class="co-num">2</div>Versandmethode</div></div>
+        <div id="co-split-notice" class="split-notice" style="margin-bottom:16px;">
+          <div style="font-size:16px;flex-shrink:0;">📦</div>
+          <div>
+            <div class="split-notice-title" id="co-notice-title">Ihre Bestellung wird in 2 Paketen versendet</div>
+            <div class="split-notice-sub" id="co-notice-sub">Artikel werden von verschiedenen Standorten versendet. Wählen Sie eine Lieferoption.</div>
+          </div>
+        </div>
+        <div id="co-opts"></div>
+        <button style="width:100%;height:52px;background:var(--ink);color:#fff;border:none;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;margin-top:10px;font-family:var(--font);" onclick="goTo('payment')">Weiter zur Zahlung</button>
+      </div>
+
+      <div class="our-service">
+        <div class="our-service-title">Unser Service</div>
+        <div class="service-row"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 5h12l-1.5 11H4.5L3 5z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>Lieferung 1–2 Werktage nach Versand</div>
+        <div class="service-row"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M2 8l5 5 8-8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Kostenlose Retoure innerhalb von 30 Tagen</div>
+        <div class="service-row"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 1L1 4v5c0 4 3 6 7 7 4-1 7-3 7-7V4L8 1z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>Sicherer SSL-Checkout</div>
+      </div>
+    </div>
+
+    <!-- MCM SUMMARY panel — matches screenshot -->
+    <div class="os">
+      <div class="os-heading">Zusammenfassung</div>
+
+      <!-- Promo code box -->
+      <div style="border-bottom:1px solid var(--border);padding-bottom:18px;margin-bottom:18px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <span style="font-size:12px;color:var(--ink);display:flex;align-items:center;gap:6px;">
+            Haben Sie einen Promo-Code?
+            <span style="font-size:9px;border:1px solid var(--mute);border-radius:50%;width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center;color:var(--mute);">?</span>
+          </span>
+          <span style="font-size:18px;line-height:1;color:var(--mute);cursor:pointer;">−</span>
+        </div>
+        <input style="width:100%;height:42px;border:1px solid var(--border);background:var(--page);font-size:12px;padding:0 14px;outline:none;font-family:var(--font);color:var(--mute);" placeholder="Code eingeben"/>
+      </div>
+
+      <!-- Totals -->
+      <div class="os-totals">
+        <div class="os-line" style="font-size:13px;"><span>Zwischensumme (2 Artikel)</span><span>€1.130,00</span></div>
+        <div class="os-line" style="font-size:13px;"><span id="os-ship-lbl">DHL Paket</span><span id="os-ship-val" style="color:var(--green);">Kostenlos</span></div>
+        <div class="os-ship-note" id="os-ship-note">Standardlieferung: 3–5 Werktage</div>
+      </div>
+      <div class="os-total">
+        <div class="os-total-lbl">Geschätzter Gesamtbetrag<br><span style="font-size:9px;font-weight:400;letter-spacing:.02em;color:var(--mute);">inkl. 19% MwSt.</span></div>
+        <div class="os-total-val">€1.130,00</div>
+      </div>
+
+      <!-- Blue CHECKOUT button — as in MCM screenshot -->
+      <button class="btn-co" onclick="goTo('payment')" style="background:#1A6FD8;margin-bottom:14px;letter-spacing:.22em;">
+        CHECKOUT
+      </button>
+
+      <div style="text-align:center;margin-bottom:12px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);">Oder bezahlen mit</div>
+
+      <!-- Klarna pink button -->
+      <button onclick="goTo('payment')" style="width:100%;height:48px;background:#FFB3C7;color:#1a1a1a;border:none;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;font-family:var(--font);transition:opacity .15s;">
+        <span style="font-weight:900;font-size:15px;letter-spacing:-.02em;">Klarna.</span> Express Checkout
+      </button>
+
+      <!-- PayPal button -->
+      <button onclick="goTo('payment')" style="width:100%;height:48px;background:#fff;color:#003087;border:1px solid var(--border);font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;font-family:var(--font);transition:opacity .15s;">
+        <span style="color:#009cde;font-weight:900;font-size:16px;letter-spacing:-.02em;">Pay</span><span style="color:#012169;font-weight:900;font-size:16px;">Pal</span>
+        Checkout
+      </button>
+
+      <div class="os-secure" style="margin-top:16px;">
+        <svg width="11" height="13" viewBox="0 0 14 16" fill="none"><path d="M7 1L1 4v5c0 4 3 6 6 7 3-1 6-3 6-7V4L7 1z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
+        Sicherer Checkout &middot; SSL-verschlüsselt
+      </div>
+    </div>
+  </div>
+</div><!-- /page-checkout -->
+
+<!-- ════════════════════════════════════
+     PAGE 4: PAYMENT
+════════════════════════════════════ -->
+<div class="page" id="page-payment">
+  <div class="progress">
+    <div class="prog-step done"><div class="prog-num">✓</div> Warenkorb</div><div class="prog-sep"></div>
+    <div class="prog-step done"><div class="prog-num">✓</div> Lieferung</div><div class="prog-sep"></div>
+    <div class="prog-step active"><div class="prog-num">3</div> Zahlung</div><div class="prog-sep"></div>
+    <div class="prog-step"><div class="prog-num">4</div> Bestätigung</div>
+  </div>
+  <button class="back-link" onclick="goTo('checkout')">← Zurück zur Lieferung</button>
+  <div class="pay-area">
+    <h2 style="font-family:var(--disp);font-size:22px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:24px;">Payment</h2>
+    <div class="pay-methods">
+      <button class="pay-method-btn active">Kredit- / Debitkarte</button>
+      <button class="pay-method-btn">PayPal</button>
+      <button class="pay-method-btn">Apple Pay</button>
+    </div>
+    <div class="form-group" style="margin-bottom:14px;"><label class="form-label">Kartennummer</label><input class="form-input" placeholder="1234 5678 9012 3456"/></div>
+    <div class="form-grid" style="margin-bottom:14px;">
+      <div class="form-group"><label class="form-label">Ablaufdatum</label><input class="form-input" placeholder="MM / YY"/></div>
+      <div class="form-group"><label class="form-label">CVV</label><input class="form-input" placeholder="•••"/></div>
+    </div>
+    <div class="form-group" style="margin-bottom:24px;"><label class="form-label">Name auf der Karte</label><input class="form-input" placeholder="Anna Schmidt"/></div>
+    <div class="ship-summary-box">
+      <div class="ship-summary-title">Lieferzusammenfassung</div>
+      <div class="ship-summary-row"><span>📦 Parcel 1 — Gross Pina Portemonnaie &middot; DHL Express</span><span style="font-weight:600;">€6,99</span></div>
+      <div class="ship-summary-row"><span>📦 Parcel 2 — Klein Pina Portemonnaie &middot; DHL Standard</span><span style="font-weight:600;color:var(--green);">Free</span></div>
+      <div style="font-size:11px;color:var(--mute);margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">Paket 1 bis <strong>5. Jun.</strong> &middot; Paket 2 bis <strong>11. Jun.</strong></div>
+    </div>
+    <button class="place-order-btn" onclick="goTo('confirm')">Bestellung aufgeben &mdash; €1.136,99</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     PAGE 5: CONFIRM
+════════════════════════════════════ -->
+<div class="page" id="page-confirm">
+  <div class="progress">
+    <div class="prog-step done"><div class="prog-num">✓</div> Warenkorb</div><div class="prog-sep"></div>
+    <div class="prog-step done"><div class="prog-num">✓</div> Lieferung</div><div class="prog-sep"></div>
+    <div class="prog-step done"><div class="prog-num">✓</div> Zahlung</div><div class="prog-sep"></div>
+    <div class="prog-step done active"><div class="prog-num">✓</div> Bestätigt</div>
+  </div>
+  <div class="confirm-wrap">
+    <div class="confirm-icon">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none"><path d="M6 16l7 7 13-13" stroke="#2B5D3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h2 class="confirm-title">Bestellung bestätigt</h2>
+    <p class="confirm-sub">Bestellung #MCM-2026-47291 &middot; Bestätigung gesendet an anna@example.de</p>
+    <div class="confirm-shipments">
+      <div class="confirm-shipments-hd">Ihre 2 Sendungen</div>
+      <div class="confirm-parcel">
+        <span class="confirm-parcel-tag" style="background:#EEF0F5;color:#1a3a6a;">Parcel 1</span>
+        <div class="confirm-parcel-name">Gross Pina Portemonnaie Zum Umhängen Aus Kalbsleder Mit Nieten &middot; Schwarz</div>
+        <div class="confirm-parcel-date">📦 DHL Express &middot; Ankunft Do., 5. Juni</div>
+        <div class="confirm-parcel-track">DHL &middot; Sendungsnummer DE-4729-1182-33X &middot; €6,99</div>
+      </div>
+      <div class="confirm-parcel">
+        <span class="confirm-parcel-tag" style="background:#EFF5F1;color:#2B5D3F;">Parcel 2</span>
+        <div class="confirm-parcel-name">Klein Pina Portemonnaie In Visetos Mit Nieten &middot; Cognac</div>
+        <div class="confirm-parcel-date" style="color:var(--amber);">📦 DHL Standard &middot; Ankunft Mi., 11. Juni</div>
+        <div class="confirm-parcel-track">DHL Paket &middot; Tracking # RM-K72-834-9910-02 &middot; Free</div>
+      </div>
+    </div>
+    <button class="continue-btn" onclick="goTo('list')">Weiter einkaufen</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     JAVASCRIPT — all original logic, UK data
+════════════════════════════════════ -->
+<script>
+var CITIES=[
+  {zip:'10115',city:'Berlin-Mitte',       state:'BER'},
+  {zip:'10789',city:'Berlin-Charlottenburg',state:'BER'},
+  {zip:'80331',city:'München-Innenstadt', state:'MUC'},
+  {zip:'80539',city:'München-Maxvorstadt',state:'MUC'},
+  {zip:'20095',city:'Hamburg-Mitte',      state:'HH'},
+  {zip:'22767',city:'Hamburg-Altona',     state:'HH'},
+  {zip:'40213',city:'Düsseldorf-Altstadt',state:'DUS'},
+  {zip:'40212',city:'Düsseldorf-Carlstadt',state:'DUS'},
+  {zip:'60311',city:'Frankfurt am Main',  state:'FRA'},
+  {zip:'60329',city:'Frankfurt-Bahnhof',  state:'FRA'},
+  {zip:'70173',city:'Stuttgart-Mitte',    state:'STU'},
+  {zip:'50667',city:'Köln-Altstadt',      state:'CGN'},
+  {zip:'04109',city:'Leipzig-Zentrum',    state:'LEJ'},
+  {zip:'01067',city:'Dresden-Zentrum',    state:'DRS'},
+  {zip:'90403',city:'Nürnberg-Mitte',     state:'NUE'},
+];
+var CONFIGS={
+  BER:{sameDay:true, cutoff:'13:00 Uhr',sdDeadline:'heute Abend bis 21 Uhr',express:'Do., 5. Jun.',standard:'Mo., 9. Jun.', storeName:'MCM Berlin KaDeWe',   storeReady:'2h',storeAvail:true},
+  MUC:{sameDay:true, cutoff:'12:00 Uhr',sdDeadline:'heute Abend bis 20 Uhr',express:'Do., 5. Jun.',standard:'Mo., 9. Jun.', storeName:'MCM München Maximilianstr.',storeReady:'2h',storeAvail:true},
+  HH: {sameDay:false,express:'Mi., 4. Jun.',standard:'Fr., 6. Jun.', storeName:'MCM Hamburg Neuer Wall',storeReady:'2h',storeAvail:true},
+  DUS:{sameDay:false,express:'Do., 5. Jun.',standard:'Mo., 9. Jun.', storeName:'MCM Düsseldorf Kö',    storeReady:'2h',storeAvail:true},
+  FRA:{sameDay:false,express:'Do., 5. Jun.',standard:'Mo., 9. Jun.', storeName:'MCM Frankfurt MyZeil',  storeReady:'4h',storeAvail:true},
+  STU:{sameDay:false,express:'Do., 5. Jun.',standard:'Mo., 9. Jun.', storeName:'MCM Stuttgart Königstr.',storeReady:'2h',storeAvail:true},
+  CGN:{sameDay:false,express:'Fr., 6. Jun.',standard:'Di., 10. Jun.',storeAvail:false},
+  LEJ:{sameDay:false,express:'Fr., 6. Jun.',standard:'Di., 10. Jun.',storeAvail:false},
+  DRS:{sameDay:false,express:'Fr., 6. Jun.',standard:'Mi., 11. Jun.',storeAvail:false},
+  NUE:{sameDay:false,express:'Fr., 6. Jun.',standard:'Mi., 11. Jun.',storeAvail:false},
+  DEFAULT:{sameDay:false,express:'In 3–4 Werktagen',standard:'In 5–7 Werktagen',storeAvail:false},
+};
+var ALL_STORES={
+  BER:[
+    {name:'MCM Berlin KaDeWe',         addr:'Tauentzienstr. 21–24, 10789 Berlin',  dist:'0.1 km',delai:'2h'},
+    {name:'MCM Berlin Mitte',           addr:'Friedrichstr. 71, 10117 Berlin',      dist:'2.3 km',delai:'2h'},
+    {name:'MCM Berlin Galleries Lafayette',addr:'Friedrichstr. 76-78, 10117 Berlin',dist:'2.5 km',delai:'4h'},
+  ],
+  MUC:[
+    {name:'MCM München Maximilianstr.', addr:'Maximilianstr. 12, 80539 München',    dist:'0.4 km',delai:'2h'},
+    {name:'MCM München Oberpollinger',  addr:'Neuhauser Str. 18, 80331 München',    dist:'1.1 km',delai:'2h'},
+  ],
+  HH:[
+    {name:'MCM Hamburg Neuer Wall',     addr:'Neuer Wall 36, 20354 Hamburg',        dist:'0.3 km',delai:'2h'},
+    {name:'MCM Hamburg Alstertal',      addr:'Heegbarg 31, 22391 Hamburg',          dist:'9.2 km',delai:'Nächster Tag'},
+  ],
+  DUS:[
+    {name:'MCM Düsseldorf Königsallee', addr:'Königsallee 28, 40212 Düsseldorf',   dist:'0.2 km',delai:'2h'},
+    {name:'MCM Düsseldorf Schadowstr.', addr:'Schadowstr. 1, 40212 Düsseldorf',    dist:'0.6 km',delai:'4h'},
+  ],
+  FRA:[
+    {name:'MCM Frankfurt MyZeil',       addr:'Zeil 106, 60313 Frankfurt',           dist:'0.8 km',delai:'4h'},
+    {name:'MCM Frankfurt Goethestr.',   addr:'Goethestr. 10, 60313 Frankfurt',      dist:'1.2 km',delai:'4h'},
+  ],
+  STU:[
+    {name:'MCM Stuttgart Königstr.',    addr:'Königstr. 6, 70173 Stuttgart',        dist:'0.5 km',delai:'2h'},
+  ],
+};
+var PROFILES={
+  p1:{delivery:'sameday',pickup:'2h'},
+  p2:{delivery:'3days',  pickup:'2h'},
+  p3:{delivery:'sameday',pickup:'3days'},
+  p4:{delivery:'3days',  pickup:false},
+  p5:{delivery:'5days',  pickup:false},
+};
+function getSTORESUCHE(s){return ALL_STORES[s]||[];}
+function getCfg(s){return CONFIGS[s]||CONFIGS.DEFAULT;}
+
+var gStadt='',gState='',pdpStadt='',pdpState='';
+var pdpChosenStore=null,pdpSTORESUCHEOpen=false;
+var pdpAcIdx=-1,pdpAcFiltered=[],pdpAcTimer=null;
+var sbAcIdx=-1,sbAcFiltered=[],sbAcTimer=null;
+
+var PAGES=['list','pdp','checkout','payment','confirm'];
+function goTo(id){
+  PAGES.forEach(function(p){document.getElementById('page-'+p).classList.remove('active');});
+  document.getElementById('page-'+id).classList.add('active');
+  window.scrollTo(0,0);
+  document.getElementById('main-nav').style.display=(id==='confirm')?'none':'flex';
+  if(id==='pdp') syncPdpFromGlobal();
+}
+function openModal(){document.getElementById('loc-modal').classList.add('open');}
+function closeModal(){document.getElementById('loc-modal').classList.remove('open');}
+
+function setStadt(city,state){
+  gStadt=city;gState=state;
+  var nc=document.getElementById('nav-city');
+  if(nc){nc.textContent=city;nc.style.display='inline';}
+  document.querySelectorAll('.city-chip').forEach(function(c){c.classList.toggle('active',c.textContent===city);});
+  var sbE=document.getElementById('sb-empty');
+  var sbC=document.getElementById('sb-current');
+  var sbN=document.getElementById('sb-city-name');
+  var sbW=document.getElementById('sb-wrap');
+  var sbI=document.getElementById('sb-input');
+  if(sbE) sbE.style.display='none';
+  if(sbC) sbC.style.display='flex';
+  if(sbN) sbN.textContent=city;
+  if(sbW) sbW.style.display='none';
+  if(sbI) sbI.value='';
+  renderAllCards();
+  if(document.getElementById('page-pdp').classList.contains('active')) syncPdpFromGlobal();
+  closeModal();
+}
+function sbClear(){
+  gStadt='';gState='';
+  var nc=document.getElementById('nav-city');
+  if(nc){nc.textContent='';nc.style.display='none';}
+  var sbE=document.getElementById('sb-empty');
+  var sbC=document.getElementById('sb-current');
+  var sbW=document.getElementById('sb-wrap');
+  var sbI=document.getElementById('sb-input');
+  if(sbE) sbE.style.display='inline';
+  if(sbC) sbC.style.display='none';
+  if(sbW) sbW.style.display='block';
+  if(sbI) sbI.value='';
+  renderAllCards();
+  pdpStadt='';pdpState='';
+  var el=document.getElementById('pdp-zip');if(el) el.value='';
+  var cl=document.getElementById('pdp-zip-clear');if(cl) cl.style.display='none';
+  updatePdpCC();resetPdpSameDay();
+}
+
+/* ─ PLP card icons ─ */
+var icoOk='<svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" fill="#2B5D3F"/><path d="M4.5 7l2 2 3-3" stroke="white" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var icoAmb='<svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" fill="#7A5C1E"/><text x="7" y="10.5" text-anchor="middle" font-size="8" fill="white" font-weight="700">!</text></svg>';
+var icoGry='<svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" fill="#d1d5db"/><path d="M4.5 7h5" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg>';
+var icoSto='<svg width="11" height="11" viewBox="0 0 14 14" fill="none"><path d="M7 1C4.79 1 3 2.79 3 5c0 2.63 4 8 4 8s4-5.37 4-8c0-2.21-1.79-4-4-4zm0 5.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="#2B5D3F"/></svg>';
+var icoStoAmb='<svg width="11" height="11" viewBox="0 0 14 14" fill="none"><path d="M7 1C4.79 1 3 2.79 3 5c0 2.63 4 8 4 8s4-5.37 4-8c0-2.21-1.79-4-4-4zm0 5.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="#7A5C1E"/></svg>';
+var icoStoGry='<svg width="11" height="11" viewBox="0 0 14 14" fill="none"><path d="M7 1C4.79 1 3 2.79 3 5c0 2.63 4 8 4 8s4-5.37 4-8c0-2.21-1.79-4-4-4zm0 5.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="#9ca3af"/></svg>';
+
+function row(ico,mainCls,mainTxt,subTxt){
+  return '<div class="dp-row"><div style="flex-shrink:0;margin-top:1px;">'+ico+'</div>'
+    +'<div><div class="dp-main '+mainCls+'">'+mainTxt+'</div>'
+    +(subTxt?'<div class="dp-sub">'+subTxt+'</div>':'')
+    +'</div></div>';
+}
+function renderCard(pid){
+  var el=document.getElementById('dp-'+pid);if(!el) return;
+  var p=PROFILES[pid]||{delivery:'3days',pickup:'2h'};
+  var c=getCfg(gState);var html='';
+  if(!gState){
+    if(p.delivery==='sameday') html+=row(icoOk,'green','Schnelle Lieferung verfügbar','PLZ eingeben für Same-Day-Optionen');
+    else if(p.delivery==='3days') html+=row(icoOk,'green','Delivery in 3 Werktage','Express or standard available');
+    else html+=row(icoAmb,'amber','Delivery in 5 Werktage','Standard only');
+    if(p.pickup==='2h') html+=row(icoSto,'green','Click &amp; Collect verfügbar','PLZ eingeben, um nächsten MCM-Store zu finden');
+    else if(p.pickup==='3days') html+=row(icoStoAmb,'amber','Click &amp; Collect — limited stock','Check your nearest store');
+    else html+=row(icoStoGry,'gray','Click &amp; Collect unavailable','Online delivery only');
+  } else {
+    if(p.delivery==='sameday'&&c.sameDay){
+      html+='<div class="dp-row"><div style="flex-shrink:0;margin-top:1px;">'+icoOk+'</div>'
+        +'<div><div class="dp-main green">Same-day — order before <strong>'+c.cutoff+'</strong></div>'
+        +'<div class="dp-sub">Delivered <strong>'+c.sdDeadline+'</strong> · <span class="cd" id="cd-'+pid+'"></span></div></div></div>';
+    } else if(p.delivery==='5days'){
+      html+=row(icoAmb,'amber','Delivery by <strong>'+c.standard+'</strong>','Standard delivery only');
+    } else {
+      html+=row(icoOk,'green','Delivery by <strong>'+c.express+'</strong>',p.delivery==='sameday'?'Same-day not available in your area':'');
+    }
+    if(p.pickup===false) html+=row(icoStoGry,'gray','Click &amp; Collect unavailable','Online delivery only');
+    else if(!c.storeAvail) html+=row(icoStoGry,'gray','No MCM store near '+gStadt,'Home delivery only');
+    else{
+      var fast=c.storeReady==='2h'||c.storeReady==='4h';
+      html+=row(fast?icoSto:icoStoAmb,fast?'green':'amber','Collect in <strong>'+c.storeReady+'</strong> — '+c.storeName,'');
+    }
+  }
+  el.innerHTML=html;
+}
+function renderAllCards(){['p1','p2','p3','p4','p5'].forEach(renderCard);}
+
+function tick(){
+  var now=new Date(),cut=new Date();cut.setHours(13,0,0,0);
+  if(now>=cut) cut.setDate(cut.getDate()+1);
+  var d=Math.max(0,cut-now);
+  var h=Math.floor(d/3600000),m=String(Math.floor((d%3600000)/60000)).padStart(2,'0'),s=String(Math.floor((d%60000)/1000)).padStart(2,'0');
+  document.querySelectorAll('.cd').forEach(function(e){e.textContent=h+'h '+m+'m '+s+'s';});
+}
+setInterval(tick,1000);tick();
+
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function sbSuggest(v){
+  var n=norm(v);
+  sbAcFiltered=CITIES.filter(function(c){return norm(c.zip).startsWith(n)||norm(c.city).includes(n);}).slice(0,7);
+  var ac=document.getElementById('sb-ac');if(!ac) return;
+  if(!sbAcFiltered.length){ac.innerHTML='<div style="padding:8px 10px;font-size:10px;color:#999;">No results</div>';ac.classList.add('open');return;}
+  sbAcIdx=-1;sbRenderAc();
+}
+function sbRenderAc(){
+  var ac=document.getElementById('sb-ac');if(!ac) return;
+  ac.innerHTML=sbAcFiltered.map(function(c,i){
+    return '<div class="sb-ac-item'+(i===sbAcIdx?' on':'')+'" data-i="'+i+'"><span class="sb-ac-zip">'+c.zip+'</span><span class="sb-ac-city">'+c.city+'</span><span class="sb-ac-state">'+c.state+'</span></div>';
+  }).join('');
+  ac.querySelectorAll('.sb-ac-item').forEach(function(el){
+    el.addEventListener('mousedown',function(e){e.preventDefault();setStadt(sbAcFiltered[+this.dataset.i].city,sbAcFiltered[+this.dataset.i].state);sbCloseAc();});
+  });
+  ac.classList.add('open');
+}
+function sbHl(){var ac=document.getElementById('sb-ac');if(ac) ac.querySelectorAll('.sb-ac-item').forEach(function(e,i){e.classList.toggle('on',i===sbAcIdx);});}
+function sbCloseAc(){var ac=document.getElementById('sb-ac');if(ac){ac.classList.remove('open');ac.innerHTML='';}sbAcIdx=-1;}
+
+function pdpSuggest(v){
+  var n=norm(v);
+  pdpAcFiltered=CITIES.filter(function(c){return norm(c.zip).startsWith(n)||norm(c.city).includes(n);}).slice(0,6);
+  var ac=document.getElementById('pdp-zip-ac');if(!ac) return;
+  if(!pdpAcFiltered.length){ac.innerHTML='<div style="padding:10px 12px;font-size:11px;color:#999;">No results</div>';ac.classList.add('open');return;}
+  pdpAcIdx=-1;pdpRenderAc();
+}
+function pdpRenderAc(){
+  var ac=document.getElementById('pdp-zip-ac');if(!ac) return;
+  ac.innerHTML=pdpAcFiltered.map(function(c,i){
+    return '<div class="pdp-ac-item'+(i===pdpAcIdx?' on':'')+'" data-i="'+i+'"><span class="pdp-ac-zip">'+c.zip+'</span><span class="pdp-ac-city">'+c.city+'</span><span class="pdp-ac-region">'+c.state+'</span></div>';
+  }).join('');
+  ac.querySelectorAll('.pdp-ac-item').forEach(function(el){
+    el.addEventListener('mousedown',function(e){e.preventDefault();pdpPickStadt(pdpAcFiltered[+this.dataset.i]);});
+  });
+  ac.classList.add('open');
+}
+function pdpHl(){var ac=document.getElementById('pdp-zip-ac');if(ac) ac.querySelectorAll('.pdp-ac-item').forEach(function(e,i){e.classList.toggle('on',i===pdpAcIdx);});}
+function pdpCloseAc(){var ac=document.getElementById('pdp-zip-ac');if(ac){ac.classList.remove('open');ac.innerHTML='';}pdpAcIdx=-1;}
+
+function pdpPickStadt(c){
+  pdpStadt=c.city;pdpState=c.state;
+  var inp=document.getElementById('pdp-zip');if(inp) inp.value=c.zip+' — '+c.city;
+  var cl=document.getElementById('pdp-zip-clear');if(cl) cl.style.display='block';
+  pdpCloseAc();
+  gStadt=c.city;gState=c.state;
+  var nc=document.getElementById('nav-city');if(nc){nc.textContent=c.city;nc.style.display='inline';}
+  var sbE=document.getElementById('sb-empty');var sbC=document.getElementById('sb-current');
+  var sbN=document.getElementById('sb-city-name');var sbW=document.getElementById('sb-wrap');
+  if(sbE) sbE.style.display='none';if(sbC) sbC.style.display='flex';
+  if(sbN) sbN.textContent=c.city;if(sbW) sbW.style.display='none';
+  document.querySelectorAll('.city-chip').forEach(function(ch){ch.classList.toggle('active',ch.textContent===c.city);});
+  renderAllCards();updatePdpSameDay();updatePdpCC();pdpChosenStore=null;
+}
+function pdpClearLoc(){
+  pdpStadt='';pdpState='';
+  var inp=document.getElementById('pdp-zip');if(inp) inp.value='';
+  var cl=document.getElementById('pdp-zip-clear');if(cl) cl.style.display='none';
+  pdpCloseAc();resetPdpSameDay();updatePdpCC();pdpChosenStore=null;
+  document.getElementById('pdp-store-list').classList.remove('open');pdpSTORESUCHEOpen=false;
+}
+function syncPdpFromGlobal(){
+  if(!gStadt){updatePdpCC();return;}
+  pdpStadt=gStadt;pdpState=gState;
+  var mc=CITIES.find(function(c){return c.city===gStadt;});
+  var inp=document.getElementById('pdp-zip');
+  if(inp) inp.value=(mc?mc.zip+' — ':'')+gStadt;
+  var cl=document.getElementById('pdp-zip-clear');if(cl) cl.style.display='block';
+  updatePdpSameDay();updatePdpCC();
+}
+function updatePdpSameDay(){
+  var state=pdpState||gState;var c=getCfg(state);
+  var opt=document.getElementById('pdp-same');var r3=document.getElementById('pdp-same-r3');
+  if(!opt||!r3) return;
+  if(c.sameDay){
+    opt.classList.remove('disabled');opt.onclick=function(){pdpOptSelect(this);};
+    r3.innerHTML='<span style="display:flex;align-items:center;gap:4px;color:var(--green);font-size:9.5px;">'
+      +'<svg width="9" height="9" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="#2B5D3F" stroke-width="1.5"/>'
+      +'<path d="M4 6l1.5 1.5L8 4.5" stroke="#2B5D3F" stroke-width="1.5" stroke-linecap="round"/></svg>'
+      +'Verfügbar in '+(pdpStadt||gStadt)+' &middot; Bestellen vor '+c.cutoff+'</span>';
+  } else {
+    opt.classList.add('disabled');opt.onclick=null;opt.classList.remove('selected');
+    r3.innerHTML='<span style="font-size:9.5px;color:#999;">Nicht verfügbar in '+(pdpStadt||gStadt)+'</span>';
+  }
+}
+function resetPdpSameDay(){
+  var opt=document.getElementById('pdp-same');var r3=document.getElementById('pdp-same-r3');
+  if(!opt||!r3) return;
+  opt.classList.add('disabled');opt.onclick=null;opt.classList.remove('selected');
+  r3.innerHTML='<span class="del-lock"><svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M9 5H3V4a3 3 0 1 1 6 0v1zm1 0V4a4 4 0 0 0-8 0v1H1v6h10V5H10z" fill="#ccc"/></svg> PLZ eingeben, um Verfügbarkeit zu prüfen</span>';
+}
+function updatePdpCC(){
+  var loc=pdpStadt||gStadt;var state=pdpState||gState;
+  var stA=document.getElementById('pdp-cc-a');var stB=document.getElementById('pdp-cc-b');
+  var ccDiv=document.getElementById('pdp-cc');if(!stA||!stB||!ccDiv) return;
+  if(!loc){
+    stA.style.display='block';stB.style.display='none';ccDiv.style.pointerEvents='none';
+    var bd=document.getElementById('pdp-cc-best-delay');if(bd){bd.textContent='in 2h';bd.style.color='var(--green)';}
+  } else {
+    stA.style.display='none';stB.style.display='block';ccDiv.style.pointerEvents='';
+    var c=getCfg(state);var stores=getSTORESUCHE(state);var best=stores[0];
+    var nearEl=document.getElementById('pdp-cc-nearest');
+    if(best&&nearEl){
+      var col=best.delai==='2h'||best.delai==='4h'?'var(--green)':best.delai==='Next day'?'#1a3a6a':'var(--amber)';
+      var distStr=best.dist?' &middot; <span style="color:var(--mute);font-size:9.5px;">'+best.dist+'</span>':'';
+      nearEl.innerHTML='Nächster: <strong>'+best.name+'</strong>'+distStr+' &mdash; <span style="font-weight:700;color:'+col+';">'+best.delai+'</span>';
+    }
+    var btn=document.getElementById('pdp-cc-btn');var chosen=document.getElementById('pdp-cc-chosen');
+    if(!pdpChosenStore){if(btn) btn.style.display='inline-block';if(chosen) chosen.style.display='none';}
+    else{
+      var stillValid=stores.find(function(s){return s.name===pdpChosenStore;});
+      if(!stillValid){pdpChosenStore=null;if(btn) btn.style.display='inline-block';if(chosen) chosen.style.display='none';ccDiv.classList.remove('selected');}
+    }
+    var d2=document.getElementById('pdp-2day-date');if(d2&&c.express) d2.textContent='Delivered by '+c.express;
+    var ds=document.getElementById('pdp-std-date');if(ds&&c.standard) ds.textContent='Delivered by '+c.standard;
+    var badge=document.getElementById('pdp-cc-badge');if(badge&&best) badge.textContent=best.delai+' · Free';
+  }
+}
+function pdpToggleSTORESUCHE(){
+  pdpSTORESUCHEOpen=!pdpSTORESUCHEOpen;
+  var sl=document.getElementById('pdp-store-list');if(!sl) return;
+  if(pdpSTORESUCHEOpen){pdpRenderSTORESUCHE();sl.classList.add('open');document.getElementById('pdp-cc').classList.add('selected');}
+  else{sl.classList.remove('open');if(!pdpChosenStore) document.getElementById('pdp-cc').classList.remove('selected');}
+}
+function pdpRenderSTORESUCHE(){
+  var state=pdpState||gState||'LDN';var stores=getSTORESUCHE(state);
+  var sl=document.getElementById('pdp-store-list');if(!sl) return;
+  var hint=(pdpStadt||gStadt)?'MCM-STORESUCHE bei '+(pdpStadt||gStadt):'Verfügbare STORESUCHE';
+  sl.innerHTML='<div class="store-hint">'+hint+'</div>'+
+    stores.map(function(s){
+      var isCh=pdpChosenStore===s.name;
+      var dcls=s.delai==='2h'||s.delai==='4h'?'delay-fast':s.delai==='Next day'?'delay-mid':'delay-slow';
+      return '<div class="store-row'+(isCh?' chosen':'')+'" data-name="'+s.name+'" data-addr="'+s.addr+'" data-delai="'+s.delai+'" data-dist="'+(s.dist||'')+'">'
+        +'<div style="flex:1;"><div class="store-nm">'+s.name+'</div><div class="store-addr">'+s.addr+'</div></div>'
+        +(s.dist?'<span class="store-dist">'+s.dist+'</span>':'')
+        +'<div class="store-delay '+dcls+'">'+s.delai+'</div></div>';
+    }).join('');
+  sl.querySelectorAll('.store-row').forEach(function(el){
+    el.addEventListener('click',function(e){
+      e.stopPropagation();
+      pdpChosenStore=this.dataset.name;
+      var delai=this.dataset.delai,dist=this.dataset.dist,addr=this.dataset.addr;
+      var col=delai==='2h'||delai==='4h'?'var(--green)':delai==='Next day'?'#1a3a6a':'var(--amber)';
+      sl.querySelectorAll('.store-row').forEach(function(r){r.classList.remove('chosen');});
+      this.classList.add('chosen');
+      var chosen=document.getElementById('pdp-cc-chosen');var btn=document.getElementById('pdp-cc-btn');
+      if(chosen){
+        chosen.innerHTML='<div style="display:flex;align-items:center;gap:6px;padding:7px 10px;background:var(--green-bg);border:1px solid #C4D9CB;">'
+          +'<svg width="11" height="11" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" fill="#2B5D3F"/><path d="M4.5 7l2 2 3-3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+          +'<div style="flex:1;"><div style="font-size:11px;font-weight:500;">'+pdpChosenStore+'</div><div style="font-size:9.5px;color:var(--mute);">'+addr+'</div></div>'
+          +(dist?'<span style="font-size:9.5px;color:var(--mute);margin-right:4px;">'+dist+'</span>':'')
+          +'<span style="font-size:11px;font-weight:700;color:'+col+';">'+delai+'</span>'
+          +'&nbsp;<span class="del-change" onclick="event.stopPropagation();pdpToggleSTORESUCHE()">Ändern</span></div>';
+        chosen.style.display='block';
+      }
+      if(btn) btn.style.display='none';
+      var badge=document.getElementById('pdp-cc-badge');if(badge) badge.textContent=delai+' · Free';
+      sl.classList.remove('open');pdpSTORESUCHEOpen=false;
+      document.getElementById('pdp-cc').classList.add('selected');
+    });
+  });
+}
+function pdpOptSelect(el){
+  if(el.classList.contains('disabled')) return;
+  document.querySelectorAll('.pdp-del-opt').forEach(function(o){o.classList.remove('selected');});
+  el.classList.add('selected');
+  document.getElementById('pdp-store-list').classList.remove('open');pdpSTORESUCHEOpen=false;
+}
+function toggleAcc(btn){btn.classList.toggle('open');btn.nextElementSibling.classList.toggle('open');}
+
+(function(){
+  var inp=document.getElementById('sb-input');var ac=document.getElementById('sb-ac');
+  if(!inp||!ac) return;
+  inp.addEventListener('input',function(){
+    clearTimeout(sbAcTimer);var v=this.value.trim();
+    if(v.length<2){sbCloseAc();return;}
+    sbAcTimer=setTimeout(function(){sbSuggest(v);},120);
+  });
+  inp.addEventListener('keydown',function(e){
+    if(!ac.classList.contains('open')) return;
+    if(e.key==='ArrowDown'){sbAcIdx=Math.min(sbAcIdx+1,sbAcFiltered.length-1);sbHl();e.preventDefault();}
+    else if(e.key==='ArrowUp'){sbAcIdx=Math.max(sbAcIdx-1,0);sbHl();e.preventDefault();}
+    else if(e.key==='Enter'&&sbAcIdx>=0){var c=sbAcFiltered[sbAcIdx];setStadt(c.city,c.state);sbCloseAc();e.preventDefault();}
+    else if(e.key==='Escape'){sbCloseAc();}
+  });
+  document.addEventListener('click',function(e){
+    var wrap=document.getElementById('sb-wrap');
+    if(wrap&&!wrap.contains(e.target)) sbCloseAc();
+  });
+})();
+(function(){
+  var inp=document.getElementById('pdp-zip');var ac=document.getElementById('pdp-zip-ac');
+  if(!inp||!ac) return;
+  inp.addEventListener('input',function(){
+    clearTimeout(pdpAcTimer);var v=this.value.trim();
+    document.getElementById('pdp-zip-clear').style.display=v?'block':'none';
+    if(v.length<2){pdpCloseAc();return;}
+    pdpAcTimer=setTimeout(function(){pdpSuggest(v);},120);
+  });
+  inp.addEventListener('keydown',function(e){
+    if(!ac.classList.contains('open')) return;
+    if(e.key==='ArrowDown'){pdpAcIdx=Math.min(pdpAcIdx+1,pdpAcFiltered.length-1);pdpHl();e.preventDefault();}
+    else if(e.key==='ArrowUp'){pdpAcIdx=Math.max(pdpAcIdx-1,0);pdpHl();e.preventDefault();}
+    else if(e.key==='Enter'&&pdpAcIdx>=0){pdpPickStadt(pdpAcFiltered[pdpAcIdx]);e.preventDefault();}
+    else if(e.key==='Escape'){pdpCloseAc();}
+  });
+  document.addEventListener('click',function(e){
+    var wrap=document.querySelector('.pdp-pc-wrap');
+    if(wrap&&!wrap.contains(e.target)) pdpCloseAc();
+  });
+})();
+
+renderAllCards();updatePdpCC();
+
+/* ═══ CHECKOUT ═══ */
+var CO_CITIES=[
+  {city:'Berlin',     zip:'10115',state:'BER',express:'Do., 5. Jun.',standard:'Mo., 9. Jun.', sameday:true},
+  {city:'München',    zip:'80331',state:'MUC',express:'Do., 5. Jun.',standard:'Mo., 9. Jun.', sameday:true},
+  {city:'Hamburg',    zip:'20095',state:'HH', express:'Mi., 4. Jun.',standard:'Fr., 6. Jun.', sameday:false},
+  {city:'Düsseldorf', zip:'40213',state:'DUS',express:'Do., 5. Jun.',standard:'Mo., 9. Jun.', sameday:false},
+  {city:'Frankfurt',  zip:'60311',state:'FRA',express:'Do., 5. Jun.',standard:'Mo., 9. Jun.', sameday:false},
+  {city:'Stuttgart',  zip:'70173',state:'STU',express:'Do., 5. Jun.',standard:'Mo., 9. Jun.', sameday:false},
+  {city:'Köln',       zip:'50667',state:'CGN',express:'Fr., 6. Jun.',standard:'Di., 10. Jun.',sameday:false},
+  {city:'Leipzig',    zip:'04109',state:'LEJ',express:'Fr., 6. Jun.',standard:'Di., 10. Jun.',sameday:false},
+  {city:'Dresden',    zip:'01067',state:'DRS',express:'Fr., 6. Jun.',standard:'Mi., 11. Jun.',sameday:false},
+  {city:'Nürnberg',   zip:'90403',state:'NUE',express:'Fr., 6. Jun.',standard:'Mi., 11. Jun.',sameday:false},
+];
+var coDeliveryStadt={city:'Berlin',zip:'10115',state:'BER',express:'Do., 5. Jun.',standard:'Mo., 9. Jun.',sameday:true};
+var coStoreChosen='MCM Berlin KaDeWe',coStoreAddr='Tauentzienstr. 21–24, 10789 Berlin',coStoreSpeed='fast';
+
+function coEditAddr(){document.getElementById('co-addr-collapsed').style.display='none';document.getElementById('co-addr-form').style.display='block';}
+function coSaveAddr(){
+  var fn=document.getElementById('co-fn').value,ln=document.getElementById('co-ln').value;
+  var st=document.getElementById('co-street').value,ct=document.getElementById('co-city').value,zp=document.getElementById('co-zip').value;
+  document.getElementById('co-addr-summary').textContent=fn+' '+ln+' — '+st+', '+ct+', '+zp;
+  document.getElementById('co-addr-collapsed').style.display='flex';document.getElementById('co-addr-form').style.display='none';
+  coDetectStadt(ct);
+}
+function coStadtInput(v){
+  var ac=document.getElementById('co-city-ac');if(!ac) return;
+  if(v.length<2){ac.style.display='none';return;}
+  var n=v.toLowerCase();
+  var matches=CO_CITIES.filter(function(c){return c.city.toLowerCase().startsWith(n);}).slice(0,6);
+  if(!matches.length){ac.style.display='none';return;}
+  ac.innerHTML=matches.map(function(c){
+    return '<div class="co-ac-item" onclick="coPickStadt(\''+c.city+'\')">'
+      +'<span class="co-ac-city">'+c.city+'</span><span class="co-ac-state">'+c.state+'</span></div>';
+  }).join('');
+  ac.style.display='block';
+}
+function coPickStadt(city){document.getElementById('co-city').value=city;document.getElementById('co-city-ac').style.display='none';coDetectStadt(city);}
+function coDetectStadt(city){
+  var match=CO_CITIES.find(function(c){return c.city.toLowerCase()===city.toLowerCase();});
+  if(match){coDeliveryStadt=match;document.getElementById('co-zip').value=match.zip;renderCoOpts();}
+}
+var STREET_SUGGESTIONS=['Kurfürstendamm 25','Unter den Linden 5','Friedrichstraße 100','Maximilianstraße 12','Neuer Wall 36','Königsallee 28','Zeil 106','Königstraße 6'];
+function coStreetInput(v){
+  var ac=document.getElementById('co-street-ac');if(!ac) return;
+  if(v.length<3){ac.style.display='none';return;}
+  var n=v.toLowerCase();
+  var matches=STREET_SUGGESTIONS.filter(function(s){return s.toLowerCase().includes(n);}).slice(0,4);
+  if(!matches.length){ac.style.display='none';return;}
+  ac.innerHTML=matches.map(function(s){
+    return '<div class="co-ac-item" onclick="document.getElementById(\'co-street\').value=\''+s+'\';document.getElementById(\'co-street-ac\').style.display=\'none\';">'
+      +'<svg width="10" height="10" viewBox="0 0 14 14" fill="none" style="color:var(--mute);flex-shrink:0;"><path d="M7 1C4.79 1 3 2.79 3 5c0 2.63 4 8 4 8s4-5.37 4-8c0-2.21-1.79-4-4-4zm0 5.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="currentColor"/></svg>'
+      +'<span>'+s+'</span></div>';
+  }).join('');
+  ac.style.display='block';
+}
+document.addEventListener('click',function(e){
+  ['co-city-ac','co-street-ac'].forEach(function(id){var el=document.getElementById(id);if(el&&!el.contains(e.target)) el.style.display='none';});
+});
+
+function ecoBadge(type){
+  if(type==='0')  return '<span class="eco eco-0"><svg width="8" height="8" viewBox="0 0 12 12" fill="none"><path d="M10 2C10 2 8 2 5 5S2 10 2 10c0 0 2-1 4-3 0 1 0 2-1 3 3-1 5-4 5-8z" fill="currentColor"/></svg> 0 emissions</span>';
+  if(type==='lo') return '<span class="eco eco-lo"><svg width="8" height="8" viewBox="0 0 12 12" fill="none"><path d="M10 2C10 2 8 2 5 5S2 10 2 10c0 0 2-1 4-3 0 1 0 2-1 3 3-1 5-4 5-8z" fill="currentColor"/></svg> Low carbon</span>';
+  if(type==='mi') return '<span class="eco eco-mi"><svg width="8" height="8" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M4 6h4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg> Medium carbon</span>';
+  return '';
+}
+function parcelRow(badge,cls,item,dateHtml,price,priceClass){
+  return '<div class="co-ship-row">'
+    +'<span class="co-ship-badge '+badge+'">'+cls+'</span>'
+    +'<span class="ship-item">'+item+'</span>'
+    +'<span class="ship-date">'+dateHtml+'</span>'
+    +'<span class="ship-price '+priceClass+'">'+price+'</span>'
+    +'</div>';
+}
+function coStorePickerHtml(){
+  var stores=ALL_STORES[coDeliveryStadt.state]||[];if(!stores.length) return '';
+  return '<div class="co-store-picker" id="co-sp" onclick="event.stopPropagation()" style="display:none;margin-top:8px;">'
+    +'<div class="co-sp-title">Choose a store</div>'
+    +stores.slice(0,5).map(function(s){
+      var isCh=coStoreChosen===s.name;var spd=s.delai==='2h'||s.delai==='4h'?'fast':'slow';
+      return '<div class="co-sp-opt'+(isCh?' chosen':'')+'" onclick="coPickStore(this,&apos;'+s.name+'&apos;,&apos;'+s.addr+'&apos;,&apos;'+spd+'&apos;)">'
+        +'<div class="co-sp-radio"><div class="co-sp-dot"></div></div>'
+        +'<div class="co-sp-info"><div class="co-sp-name">'+s.name+'</div><div class="co-sp-addr">'+s.addr+'</div></div>'
+        +'<div class="co-sp-avail '+spd+'">'+s.delai+'</div></div>';
+    }).join('')+'</div>';
+}
+function renderCoOpts(){
+  var c=coDeliveryStadt;
+  var isSingle=['HH','DUS','FRA','STU','CGN','LEJ','DRS','NUE'].indexOf(c.state)!==-1;
+  var hasStore=!!(ALL_STORES[c.state]&&ALL_STORES[c.state].length);
+  var nt=document.getElementById('co-notice-title'),ns=document.getElementById('co-notice-sub');
+  if(nt) nt.textContent=isSingle?'Ihre Bestellung wird in 1 Paket versendet':'Ihre Bestellung wird in 2 Paketen versendet';
+  if(ns) ns.textContent=isSingle?'Alle Artikel kommen gemeinsam von unserem nächsten Lager nach '+c.city+'.':'Artikel werden von verschiedenen Standorten versendet. Wählen Sie eine Lieferoption.';
+  var opts='';
+  if(hasStore){
+    var storeReady=coStoreSpeed==='fast'?'2 hours today':'3 Werktage';
+    var p2Col=isSingle?'var(--green)':'var(--amber)';
+    opts+='<div class="del-opt-card" onclick="coSelect(this,&apos;pickup&apos;)">'
+      +'<div class="del-radio"><div class="del-radio-dot"></div></div>'
+      +'<div style="flex:1;">'
+        +'<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">'
+          +'<div class="del-opt-nm">Click &amp; Collect</div>'+ecoBadge('0')
+        +'</div>'
+        +'<div style="font-size:11px;color:var(--ink2);margin-bottom:4px;">'
+          +'<strong id="co-store-sel">'+coStoreChosen+'</strong> &middot; '+coStoreAddr
+          +' <span class="del-change" onclick="event.stopPropagation();coToggleStorePicker()">Ändern store</span>'
+        +'</div>'
+        +coStorePickerHtml()
+        +'<div class="co-ship-detail">'
+          +parcelRow('ship1','Paket 1','Gross Pina Portemonnaie','<span style="color:var(--green);font-weight:600;">Ready in '+storeReady+'</span>','Free','free')
+          +parcelRow('ship2','Paket 2','Klein Pina Portemonnaie','<span style="color:'+p2Col+';font-weight:600;">Ready in '+(isSingle?storeReady:'3 Werktage')+'</span>','Free','free')
+        +'</div>'
+      +'</div>'
+      +'<div class="del-opt-nm" style="font-weight:600;white-space:nowrap;align-self:center;color:var(--green);">Free</div>'
+      +'</div>';
+  }
+  var expressTotal=isSingle?'€6,99':'€12,98';
+  opts+='<div class="del-opt-card selected" onclick="coSelect(this,&apos;express&apos;)">'
+    +'<div class="del-radio"><div class="del-radio-dot"></div></div>'
+    +'<div style="flex:1;">'
+      +'<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">'
+        +'<div class="del-opt-nm">Express Next-Day</div>'+ecoBadge('mi')
+      +'</div>'
+      +'<div class="co-ship-detail">'
+        +parcelRow('ship1','Paket 1','Gross Pina Portemonnaie','<span style="color:var(--green);font-weight:600;">'+c.express+' &middot; DHL</span>','€6,99','')
+        +(isSingle
+          ?parcelRow('ship2','Paket 2','Klein Pina Portemonnaie','<span style="color:var(--green);font-weight:600;">'+c.express+' &middot; DHL</span>','Inbegriffen','free')
+          :parcelRow('ship2','Paket 2','Klein Pina Portemonnaie','<span style="color:var(--green);font-weight:600;">'+c.express+' &middot; DHL</span>','€5,99',''))
+      +'</div>'
+    +'</div>'
+    +'<div class="del-opt-nm" style="font-weight:600;white-space:nowrap;align-self:center;">'+expressTotal+'</div>'
+    +'</div>';
+  opts+='<div class="del-opt-card" onclick="coSelect(this,&apos;standard&apos;)">'
+    +'<div class="del-radio"><div class="del-radio-dot"></div></div>'
+    +'<div style="flex:1;">'
+      +'<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">'
+        +'<div class="del-opt-nm">Standard Delivery — 3–5 Werktage</div>'+ecoBadge('lo')
+      +'</div>'
+      +'<div class="co-ship-detail">'
+        +parcelRow('ship1','Paket 1','Gross Pina Portemonnaie',c.standard+' &middot; DHL Paket','Free','free')
+        +parcelRow('ship2','Paket 2','Klein Pina Portemonnaie',c.standard+' &middot; DHL Paket',isSingle?'Inbegriffen':'Free','free')
+      +'</div>'
+    +'</div>'
+    +'<div class="del-opt-nm" style="font-weight:600;white-space:nowrap;align-self:center;color:var(--green);">Free</div>'
+    +'</div>';
+  opts+='<div class="del-opt-card disabled-card">'
+    +'<div class="del-radio"></div>'
+    +'<div style="flex:1;">'
+      +'<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">'
+        +'<div class="del-opt-nm strike">Same-Day Delivery</div>'
+        +'<span style="font-size:8.5px;font-weight:700;padding:2px 6px;background:var(--surf);color:#9ca3af;border:1px solid var(--border);text-transform:uppercase;letter-spacing:.06em;">Unavailable</span>'
+      +'</div>'
+      +'<div class="co-ship-detail">'
+        +'<div class="co-ship-row"><span class="co-ship-badge ship1">Paket 1</span><span class="ship-item">Gross Pina Portemonnaie</span><span class="ship-date" style="color:var(--green);font-weight:600;">&#10003; Verfügbar</span><span class="ship-price" style="color:var(--mute);">—</span></div>'
+        +'<div class="co-ship-row" style="background:#F5EEEE;border-left:2px solid #DEC8C8;"><span class="co-ship-badge" style="background:#F0E8E8;color:#7A1E1E;">Paket 2</span><span class="ship-item" style="color:#7A1E1E;font-weight:500;">Klein Pina Portemonnaie</span><span class="ship-date" style="color:#7A1E1E;font-weight:600;">&#10007; Nicht verfügbar</span><span class="ship-price" style="color:#9ca3af;">—</span></div>'
+      +'</div>'
+      +'<div style="margin-top:6px;font-size:10.5px;color:#7A1E1E;padding:5px 8px;background:#F5EEEE;border-left:2px solid #DEC8C8;"><strong>Klein Pina Portemonnaie</strong> kann nicht am selben Tag geliefert werden. Bitte wählen Sie Express oder Standard.</div>'
+    +'</div>'
+    +'<div class="del-opt-nm" style="color:#9ca3af;align-self:center;">—</div>'
+    +'</div>';
+  var container=document.getElementById('co-opts');if(container) container.innerHTML=opts;
+}
+function coSelect(el,type){
+  document.querySelectorAll('#co-opts .del-opt-card').forEach(function(c){c.classList.remove('selected');});
+  el.classList.add('selected');var sp=document.getElementById('co-sp');if(sp) sp.style.display='none';
+}
+function coToggleStorePicker(){var sp=document.getElementById('co-sp');if(!sp) return;sp.style.display=sp.style.display==='none'?'':'none';}
+function coPickStore(el,name,addr,speed){
+  coStoreChosen=name;coStoreAddr=addr;coStoreSpeed=speed;
+  document.querySelectorAll('.co-sp-opt').forEach(function(o){o.classList.remove('chosen');});
+  el.classList.add('chosen');
+  var sel=document.getElementById('co-store-sel');if(sel) sel.textContent=name;
+  var sp=document.getElementById('co-sp');if(sp) sp.style.display='none';
+  var storeReady=speed==='fast'?'2 hours today':'3 Werktage';
+  var rows=document.querySelectorAll('#co-opts .co-ship-row');
+  if(rows.length) rows[0].querySelector('.ship-date').innerHTML='<span style="color:var(--green);font-weight:600;">Ready in '+storeReady+'</span>';
+}
+renderCoOpts();
+</script>
+</body>
+</html>
